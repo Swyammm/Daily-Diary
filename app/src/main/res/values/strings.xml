@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Daily Diary</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_notebooks">Notebooks</string>
+    <string name="nav_recycle_bin">Recycle Bin</string>
+    <string name="nav_settings">Settings</string>
+    <string name="search_placeholder">Search notes…</string>
+    <string name="recycle_search_placeholder">Search recycle bin…</string>
+    <string name="no_notes_found">No notes found</string>
+</resources>
