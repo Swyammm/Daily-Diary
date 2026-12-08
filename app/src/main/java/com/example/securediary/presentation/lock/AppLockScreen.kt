@@ -264,7 +264,7 @@ fun AppLockScreen(
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontFamily = activeFontFamily,
                     fontWeight = FontWeight.ExtraBold,
-                    fontSize = 24.sp,
+                    fontSize = 20.sp,
                     color = primaryColor,
                     letterSpacing = 0.8.sp
                 )
@@ -354,7 +354,7 @@ fun AppLockScreen(
                 style = MaterialTheme.typography.headlineMedium.copy(
                     fontFamily = activeFontFamily,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 26.sp,
+                    fontSize = 22.sp,
                     color = textColor
                 )
             )
@@ -411,7 +411,7 @@ fun AppLockScreen(
 
                 for (row in keys) {
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(36.dp),
+                        horizontalArrangement = Arrangement.spacedBy(28.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         for (key in row) {
@@ -419,7 +419,7 @@ fun AppLockScreen(
                             Box(
                                 contentAlignment = Alignment.Center,
                                 modifier = Modifier
-                                    .size(84.dp)
+                                    .size(76.dp)
                                     .alpha(buttonAlpha)
                                     .clip(CircleShape)
                                     .background(if (key == "DEL" || key == "C") surfaceColor.copy(alpha = 0.5f) else surfaceColor)
@@ -448,7 +448,7 @@ fun AppLockScreen(
                                         style = MaterialTheme.typography.titleLarge.copy(
                                             fontFamily = activeFontFamily,
                                             fontWeight = FontWeight.Bold,
-                                            fontSize = 20.sp,
+                                            fontSize = 18.sp,
                                             color = errorColor
                                         )
                                     )
@@ -458,7 +458,7 @@ fun AppLockScreen(
                                         style = MaterialTheme.typography.headlineMedium.copy(
                                             fontFamily = activeFontFamily,
                                             fontWeight = FontWeight.Bold,
-                                            fontSize = 27.sp,
+                                            fontSize = 22.sp,
                                             color = textColor
                                         )
                                     )

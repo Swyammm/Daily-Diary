@@ -2,13 +2,12 @@ package com.example.securediary.presentation.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import com.example.securediary.domain.model.FontFamilyOption
-
-import androidx.compose.ui.text.font.Font
 import com.example.securediary.R
+import com.example.securediary.domain.model.FontFamilyOption
 
 fun getFontFamily(option: FontFamilyOption): FontFamily {
     return when (option) {
@@ -27,42 +26,42 @@ fun getTypography(fontOption: FontFamilyOption): Typography {
         headlineLarge = TextStyle(
             fontFamily = family,
             fontWeight = FontWeight.Bold,
-            fontSize = 30.sp
+            fontSize = 32.sp
         ),
         headlineMedium = TextStyle(
             fontFamily = family,
             fontWeight = FontWeight.Bold,
-            fontSize = 24.sp
+            fontSize = 26.sp
         ),
         titleLarge = TextStyle(
             fontFamily = family,
             fontWeight = FontWeight.SemiBold,
-            fontSize = 20.sp
+            fontSize = 22.sp
         ),
         titleMedium = TextStyle(
             fontFamily = family,
             fontWeight = FontWeight.Medium,
-            fontSize = 16.sp
+            fontSize = 18.sp
         ),
         bodyLarge = TextStyle(
             fontFamily = family,
             fontWeight = FontWeight.Normal,
-            fontSize = 16.sp
+            fontSize = 17.sp
         ),
         bodyMedium = TextStyle(
             fontFamily = family,
             fontWeight = FontWeight.Normal,
-            fontSize = 14.sp
+            fontSize = 15.sp
         ),
         labelLarge = TextStyle(
             fontFamily = family,
             fontWeight = FontWeight.Medium,
-            fontSize = 14.sp
+            fontSize = 15.sp
         ),
         labelSmall = TextStyle(
             fontFamily = family,
             fontWeight = FontWeight.Normal,
-            fontSize = 11.sp
+            fontSize = 12.sp
         )
     )
 }
