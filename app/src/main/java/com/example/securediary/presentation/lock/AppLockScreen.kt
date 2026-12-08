@@ -411,7 +411,7 @@ fun AppLockScreen(
 
                 for (row in keys) {
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(24.dp),
+                        horizontalArrangement = Arrangement.spacedBy(30.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         for (key in row) {
@@ -419,7 +419,7 @@ fun AppLockScreen(
                             Box(
                                 contentAlignment = Alignment.Center,
                                 modifier = Modifier
-                                    .size(76.dp)
+                                    .size(78.dp)
                                     .alpha(buttonAlpha)
                                     .clip(CircleShape)
                                     .background(if (key == "DEL" || key == "C") surfaceColor.copy(alpha = 0.5f) else surfaceColor)
