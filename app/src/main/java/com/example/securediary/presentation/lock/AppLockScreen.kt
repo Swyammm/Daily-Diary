@@ -395,11 +395,11 @@ fun AppLockScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
             // Numeric Keypad Grid (1-9, C, 0, DEL) with Original 3D Layout Dimensions
             Column(
-                verticalArrangement = Arrangement.spacedBy(18.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 val keys = listOf(
@@ -411,7 +411,7 @@ fun AppLockScreen(
 
                 for (row in keys) {
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(42.dp),
+                        horizontalArrangement = Arrangement.spacedBy(24.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         for (key in row) {
@@ -419,7 +419,7 @@ fun AppLockScreen(
                             Box(
                                 contentAlignment = Alignment.Center,
                                 modifier = Modifier
-                                    .size(88.dp)
+                                    .size(76.dp)
                                     .alpha(buttonAlpha)
                                     .clip(CircleShape)
                                     .background(if (key == "DEL" || key == "C") surfaceColor.copy(alpha = 0.5f) else surfaceColor)

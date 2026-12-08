@@ -4,7 +4,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import com.example.securediary.domain.model.AppTheme
 import com.example.securediary.domain.model.FontFamilyOption
 
@@ -153,6 +157,10 @@ fun SecureDiaryTheme(
     fontFamilyOption: FontFamilyOption = FontFamilyOption.SYSTEM_DEFAULT,
     content: @Composable () -> Unit
 ) {
+    val context = LocalContext.current
+    val metrics = context.resources.displayMetrics
+    val targetDensity = minOf(metrics.widthPixels, metrics.heightPixels) / 390f
+
     val colorScheme = when (appTheme) {
         AppTheme.MOONLIGHT -> MoonlightColorScheme
         AppTheme.SAGE_BOTANICAL -> SageBotanicalColorScheme
@@ -164,9 +172,13 @@ fun SecureDiaryTheme(
 
     val typography = getTypography(fontFamilyOption)
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = typography,
-        content = content
-    )
+    CompositionLocalProvider(
+        LocalDensity provides Density(density = targetDensity, fontScale = 1.0f)
+    ) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = typography,
+            content = content
+        )
+    }
 }
