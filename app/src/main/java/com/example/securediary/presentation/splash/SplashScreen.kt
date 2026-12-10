@@ -370,20 +370,6 @@ fun SplashScreen(
                         .padding(horizontal = 20.dp)
                 ) {
                     Text(
-                        text = "QUOTE OF THE DAY",
-                        style = TextStyle(
-                            fontFamily = activeFontFamily,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 11.sp,
-                            color = primaryColor,
-                            letterSpacing = 1.4.sp
-                        ),
-                        textAlign = TextAlign.Center
-                    )
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    Text(
                         text = "“$todayQuote”",
                         style = TextStyle(
                             fontFamily = activeFontFamily,
