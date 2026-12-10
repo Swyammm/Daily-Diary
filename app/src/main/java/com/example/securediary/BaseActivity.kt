@@ -10,7 +10,7 @@ open class BaseActivity : ComponentActivity() {
     override fun attachBaseContext(newBase: Context) {
         val metrics = newBase.resources.displayMetrics
         val smallestWidthPx = min(metrics.widthPixels, metrics.heightPixels)
-        val targetDensity = smallestWidthPx / 420f
+        val targetDensity = smallestWidthPx / 412f
 
         val config = Configuration(newBase.resources.configuration)
         config.densityDpi = (targetDensity * 160f).toInt()

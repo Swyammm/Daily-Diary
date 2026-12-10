@@ -159,7 +159,7 @@ fun SecureDiaryTheme(
 ) {
     val context = LocalContext.current
     val metrics = context.resources.displayMetrics
-    val targetDensity = minOf(metrics.widthPixels, metrics.heightPixels) / 420f
+    val targetDensity = minOf(metrics.widthPixels, metrics.heightPixels) / 412f
 
     val colorScheme = when (appTheme) {
         AppTheme.MOONLIGHT -> MoonlightColorScheme
