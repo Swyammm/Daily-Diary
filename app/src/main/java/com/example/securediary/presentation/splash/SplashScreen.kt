@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -91,7 +92,7 @@ fun SplashScreen(
 
     var showQuote by remember { mutableStateOf(false) }
 
-    val coinOffsetX = remember { Animatable(220f) }
+    val coinOffsetX = remember { Animatable(130f) }
     val rotationY = remember { Animatable(0f) }
     val logoScale = remember { Animatable(0.2f) }
 
@@ -102,7 +103,7 @@ fun SplashScreen(
     val dayOfYear = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
     val (todayQuote, quoteAuthor) = dailyQuotes[dayOfYear % dailyQuotes.size]
     val density = LocalDensity.current.density
-    val emblemShape = RoundedCornerShape(22.dp)
+    val emblemShape = RoundedCornerShape(18.dp)
 
     val fullTitleText = "Daily Diary"
 
@@ -168,7 +169,7 @@ fun SplashScreen(
     val infiniteTransition = rememberInfiniteTransition(label = "CoinLogoGlow")
     val pulseAuraScale by infiniteTransition.animateFloat(
         initialValue = 1.0f,
-        targetValue = 1.30f,
+        targetValue = 1.25f,
         animationSpec = infiniteRepeatable(
             animation = tween(2000, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse
@@ -177,7 +178,7 @@ fun SplashScreen(
     )
     val pulseAuraAlpha by infiniteTransition.animateFloat(
         initialValue = 0.15f,
-        targetValue = 0.5f,
+        targetValue = 0.45f,
         animationSpec = infiniteRepeatable(
             animation = tween(2000, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse
@@ -186,7 +187,7 @@ fun SplashScreen(
     )
 
     // 1. Compute Left-to-Right 45-Degree Diagonal Cross-Side Shine Gradient Offset ONLY for Title "Daily Diary"
-    val titleSweepOffset = (titleShineProgress.value * 1400f) - 300f
+    val titleSweepOffset = (titleShineProgress.value * 1200f) - 250f
     val titleShineBrush = Brush.linearGradient(
         colors = listOf(
             textColor,
@@ -198,12 +199,12 @@ fun SplashScreen(
             textColor
         ),
         start = Offset(titleSweepOffset, titleSweepOffset * 0.35f),
-        end = Offset(titleSweepOffset + 280f, (titleSweepOffset + 280f) * 0.35f + 120f)
+        end = Offset(titleSweepOffset + 240f, (titleSweepOffset + 240f) * 0.35f + 100f)
     )
 
     // 2. Compute Left-to-Right 45-Degree Diagonal Cross-Side Shine Gradient Offset ONLY for Quote Text
-    val quoteSweepOffset = (quoteShineProgress.value * 1600f) - 400f
-    val quoteBeamWidth = 320f
+    val quoteSweepOffset = (quoteShineProgress.value * 1400f) - 300f
+    val quoteBeamWidth = 280f
     val quoteShineBrush = Brush.linearGradient(
         colors = listOf(
             textColor.copy(alpha = 0.85f),
@@ -215,7 +216,7 @@ fun SplashScreen(
             textColor.copy(alpha = 0.85f)
         ),
         start = Offset(quoteSweepOffset, quoteSweepOffset * 0.35f),
-        end = Offset(quoteSweepOffset + quoteBeamWidth, (quoteSweepOffset + quoteBeamWidth) * 0.35f + 140f)
+        end = Offset(quoteSweepOffset + quoteBeamWidth, (quoteSweepOffset + quoteBeamWidth) * 0.35f + 120f)
     )
 
     Box(
@@ -224,16 +225,17 @@ fun SplashScreen(
             .background(
                 brush = Brush.verticalGradient(
                     colors = listOf(
-                        primaryColor.copy(alpha = 0.12f),
+                        primaryColor.copy(alpha = 0.10f),
                         backgroundColor,
                         backgroundColor
                     )
                 )
             )
+            .systemBarsPadding()
             .clickable { onNavigateNext() }
-            .padding(horizontal = 28.dp, vertical = 40.dp)
+            .padding(horizontal = 24.dp, vertical = 28.dp)
     ) {
-        // Center Section: Logo NEXT TO Title "Daily Diary"
+        // Center Section: Minimal Logo NEXT TO Title "Daily Diary"
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center,
@@ -241,34 +243,34 @@ fun SplashScreen(
                 .align(Alignment.Center)
                 .fillMaxWidth()
         ) {
-            // 1. 3D Two-Sided Coin Logo moving horizontally
+            // 1. 3D Two-Sided Coin Logo moving horizontally (Compact & Sleek)
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
-                    .size(90.dp)
+                    .size(68.dp)
                     .offset { IntOffset(coinOffsetX.value.roundToInt(), 0) }
             ) {
                 // Outer Breathing Glow Aura
                 Box(
                     modifier = Modifier
-                        .size(86.dp)
+                        .size(62.dp)
                         .scale(pulseAuraScale)
                         .alpha(pulseAuraAlpha)
-                        .clip(RoundedCornerShape(26.dp))
+                        .clip(RoundedCornerShape(20.dp))
                         .background(
                             brush = Brush.radialGradient(
                                 colors = listOf(
-                                    primaryColor.copy(alpha = 0.5f),
+                                    primaryColor.copy(alpha = 0.45f),
                                     Color.Transparent
                                 )
                             )
                         )
                 )
 
-                // 3D Two-Sided Squircle Emblem (Y-Axis Horizontal 360° Rotation)
+                // 3D Two-Sided Squircle Emblem
                 Box(
                     modifier = Modifier
-                        .size(76.dp)
+                        .size(56.dp)
                         .scale(logoScale.value)
                         .graphicsLayer {
                             this.rotationY = rotationY.value
@@ -279,12 +281,11 @@ fun SplashScreen(
                     val isBackSide = currentAngle in 90f..270f
 
                     if (!isBackSide) {
-                        // Front Side: User Friendly Diary
                         Surface(
                             shape = emblemShape,
                             color = primaryContainer,
-                            border = BorderStroke(2.dp, Brush.sweepGradient(listOf(primaryColor, primaryContainer, primaryColor))),
-                            shadowElevation = 10.dp,
+                            border = BorderStroke(1.5.dp, Brush.sweepGradient(listOf(primaryColor, primaryContainer, primaryColor))),
+                            shadowElevation = 8.dp,
                             modifier = Modifier.fillMaxSize()
                         ) {
                             Box(
@@ -293,19 +294,18 @@ fun SplashScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Book,
-                                    contentDescription = "User Friendly Diary",
+                                    contentDescription = "Daily Diary Logo",
                                     tint = primaryColor,
-                                    modifier = Modifier.size(38.dp)
+                                    modifier = Modifier.size(26.dp)
                                 )
                             }
                         }
                     } else {
-                        // Back Side: Privacy Vault Lock (Rotated 180°)
                         Surface(
                             shape = emblemShape,
                             color = primaryColor,
-                            border = BorderStroke(2.dp, Brush.sweepGradient(listOf(primaryContainer, primaryColor, primaryContainer))),
-                            shadowElevation = 10.dp,
+                            border = BorderStroke(1.5.dp, Brush.sweepGradient(listOf(primaryContainer, primaryColor, primaryContainer))),
+                            shadowElevation = 8.dp,
                             modifier = Modifier
                                 .fillMaxSize()
                                 .graphicsLayer {
@@ -318,9 +318,9 @@ fun SplashScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Lock,
-                                    contentDescription = "Privacy Protected Vault",
+                                    contentDescription = "Vault Lock",
                                     tint = MaterialTheme.colorScheme.onPrimary,
-                                    modifier = Modifier.size(38.dp)
+                                    modifier = Modifier.size(26.dp)
                                 )
                             }
                         }
@@ -328,9 +328,9 @@ fun SplashScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.width(14.dp))
+            Spacer(modifier = Modifier.width(16.dp))
 
-            // 2. Title "Daily Diary" NEXT TO LOGO, Revealed Letter-by-Letter with User Selected Font & Diagonal Cross-Side Light Sweep Shine!
+            // 2. Title "Daily Diary" NEXT TO LOGO with Minimal 24sp Font
             val currentRevealedCount = revealedLettersCount.value.roundToInt().coerceIn(0, fullTitleText.length)
             val visibleTitlePart = fullTitleText.take(currentRevealedCount)
 
@@ -340,43 +340,58 @@ fun SplashScreen(
                     fontFamily = activeFontFamily,
                     brush = titleShineBrush,
                     fontWeight = FontWeight.ExtraBold,
-                    fontSize = 32.sp,
-                    letterSpacing = 1.sp,
+                    fontSize = 24.sp,
+                    letterSpacing = 0.6.sp,
                     textAlign = TextAlign.Start
                 ),
                 textAlign = TextAlign.Start
             )
         }
 
-        // Bottom Section: Centered Quote ONLY with Diagonal Left-to-Right Shining Animation & User Selected Font!
+        // Bottom Section: Centered Quote with Generous Bottom Spacing
         Box(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .padding(bottom = 20.dp),
+                .padding(bottom = 32.dp),
             contentAlignment = Alignment.Center
         ) {
             AnimatedVisibility(
                 visible = showQuote,
                 enter = fadeIn(animationSpec = tween(600)) + slideInVertically(
-                    initialOffsetY = { 50 },
+                    initialOffsetY = { 40 },
                     animationSpec = spring(dampingRatio = Spring.DampingRatioLowBouncy)
                 )
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp)
                 ) {
-                    // Left-to-Right Diagonal Cross-Side Shining Quote Text with User Selected Font!
+                    Text(
+                        text = "QUOTE OF THE DAY",
+                        style = TextStyle(
+                            fontFamily = activeFontFamily,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 11.sp,
+                            color = primaryColor,
+                            letterSpacing = 1.4.sp
+                        ),
+                        textAlign = TextAlign.Center
+                    )
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
                     Text(
                         text = "“$todayQuote”",
                         style = TextStyle(
                             fontFamily = activeFontFamily,
                             brush = quoteShineBrush,
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 15.sp,
-                            lineHeight = 22.sp,
+                            fontWeight = FontWeight.Medium,
                             fontStyle = FontStyle.Italic,
+                            fontSize = 13.sp,
+                            lineHeight = 19.sp,
                             textAlign = TextAlign.Center
                         ),
                         textAlign = TextAlign.Center
@@ -384,14 +399,14 @@ fun SplashScreen(
 
                     Spacer(modifier = Modifier.height(6.dp))
 
-                    // solid author name (un-shined)
                     Text(
                         text = "— $quoteAuthor",
-                        style = MaterialTheme.typography.labelSmall.copy(
+                        style = TextStyle(
                             fontFamily = activeFontFamily,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             fontSize = 11.sp,
-                            color = primaryColor
+                            color = primaryColor.copy(alpha = 0.85f),
+                            textAlign = TextAlign.Center
                         ),
                         textAlign = TextAlign.Center
                     )

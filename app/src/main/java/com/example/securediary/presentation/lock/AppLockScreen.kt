@@ -13,6 +13,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -22,9 +23,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Backspace
 import androidx.compose.material.icons.filled.Book
@@ -47,6 +51,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
@@ -61,9 +66,7 @@ import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 /**
- * Attractive 3D App Lock Screen - Fully Theme and Font Adaptive!
- * Displays <logo> <app_name> at top-left.
- * Features persistent 30s lockout and Forgot PIN Recovery.
+ * Responsive 3D App Lock Screen - Refined Minimal Sizes with Generous Spacings!
  */
 @Composable
 fun AppLockScreen(
@@ -90,6 +93,7 @@ fun AppLockScreen(
 
     val shakeOffset = remember { Animatable(0f) }
     val scope = rememberCoroutineScope()
+    val scrollState = rememberScrollState()
 
     // Calculate initial remaining lockout seconds on screen launch/reopen
     LaunchedEffect(lockoutExpirationTimestamp) {
@@ -135,7 +139,7 @@ fun AppLockScreen(
     )
     val auraAlpha by infiniteTransition.animateFloat(
         initialValue = 0.2f,
-        targetValue = 0.5f,
+        targetValue = 0.45f,
         animationSpec = infiniteRepeatable(
             animation = tween(2000, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse
@@ -146,7 +150,7 @@ fun AppLockScreen(
     // 3D Rotating Logo
     val rotationY = remember { Animatable(0f) }
     val density = LocalDensity.current.density
-    val emblemShape = RoundedCornerShape(20.dp)
+    val emblemShape = RoundedCornerShape(18.dp)
 
     LaunchedEffect(Unit) {
         delay(300)
@@ -221,269 +225,281 @@ fun AppLockScreen(
         )
     }
 
-    Box(
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
             .background(
                 brush = Brush.verticalGradient(
                     colors = listOf(
-                        primaryColor.copy(alpha = 0.14f),
+                        primaryColor.copy(alpha = 0.12f),
                         backgroundColor,
                         backgroundColor
                     )
                 )
             )
-            .padding(horizontal = 24.dp, vertical = 36.dp)
+            .systemBarsPadding()
     ) {
-        // Top-Left Header: <logo> <app_name> (Theme & Font Adaptive!)
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.align(Alignment.TopStart)
-        ) {
-            Surface(
-                shape = CircleShape,
-                color = primaryContainer,
-                border = BorderStroke(1.5.dp, primaryColor.copy(alpha = 0.6f)),
-                shadowElevation = 4.dp,
-                modifier = Modifier.size(42.dp)
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = Icons.Default.Book,
-                        contentDescription = "Daily Diary Logo",
-                        tint = primaryColor,
-                        modifier = Modifier.size(22.dp)
-                    )
-                }
-            }
+        val maxW = maxWidth
+        val buttonSize = ((maxW - 120.dp) / 3).coerceIn(58.dp, 72.dp)
 
-            Spacer(modifier = Modifier.width(10.dp))
-
-            Text(
-                text = "Daily Diary",
-                style = MaterialTheme.typography.titleLarge.copy(
-                    fontFamily = activeFontFamily,
-                    fontWeight = FontWeight.ExtraBold,
-                    fontSize = 20.sp,
-                    color = primaryColor,
-                    letterSpacing = 0.8.sp
-                )
-            )
-        }
-
-        // Center Section: 3D Lock Logo, PIN Indicators & Keypad
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
+        Box(
             modifier = Modifier
-                .align(Alignment.Center)
-                .fillMaxWidth()
-                .offset { IntOffset(shakeOffset.value.roundToInt(), 0) }
+                .fillMaxSize()
+                .verticalScroll(scrollState)
+                .padding(horizontal = 24.dp, vertical = 20.dp)
         ) {
-            // 3D Rotating Lock Emblem with Pulsing Glow Aura
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier.size(100.dp)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(96.dp)
-                        .scale(auraScale)
-                        .alpha(auraAlpha)
-                        .clip(CircleShape)
-                        .background(primaryColor.copy(alpha = 0.35f))
-                )
-
-                Box(
-                    modifier = Modifier
-                        .size(76.dp)
-                        .graphicsLayer {
-                            this.rotationY = rotationY.value
-                            cameraDistance = 14f * density
-                        }
-                ) {
-                    val currentAngle = (rotationY.value % 360f + 360f) % 360f
-                    val isBackSide = currentAngle in 90f..270f
-
-                    if (!isBackSide) {
-                        Surface(
-                            shape = emblemShape,
-                            color = primaryContainer,
-                            border = BorderStroke(2.dp, primaryColor),
-                            shadowElevation = 8.dp,
-                            modifier = Modifier.fillMaxSize()
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Icon(
-                                    imageVector = Icons.Default.Book,
-                                    contentDescription = "Diary Logo",
-                                    tint = primaryColor,
-                                    modifier = Modifier.size(38.dp)
-                                )
-                            }
-                        }
-                    } else {
-                        Surface(
-                            shape = emblemShape,
-                            color = primaryColor,
-                            border = BorderStroke(2.dp, primaryContainer),
-                            shadowElevation = 8.dp,
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .graphicsLayer {
-                                    this.rotationY = 180f
-                                }
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Icon(
-                                    imageVector = Icons.Default.Lock,
-                                    contentDescription = "Lock Logo",
-                                    tint = MaterialTheme.colorScheme.onPrimary,
-                                    modifier = Modifier.size(38.dp)
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(18.dp))
-
-            Text(
-                text = "Welcome Back",
-                style = MaterialTheme.typography.headlineMedium.copy(
-                    fontFamily = activeFontFamily,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 22.sp,
-                    color = textColor
-                )
-            )
-
-            Spacer(modifier = Modifier.height(6.dp))
-
-            Text(
-                text = when {
-                    isLockedOut -> "Too many attempts! Locked for ${lockoutTimeSeconds}s"
-                    isError -> errorMessage
-                    else -> "Enter your 4-digit App Lock PIN"
-                },
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    fontFamily = activeFontFamily,
-                    fontWeight = if (isLockedOut || isError) FontWeight.Bold else FontWeight.Medium,
-                    fontSize = 14.sp,
-                    color = if (isLockedOut || isError) errorColor else subtextColor
-                ),
-                textAlign = TextAlign.Center
-            )
-
-            Spacer(modifier = Modifier.height(28.dp))
-
-            // 4 PIN Dot Indicators
+            // Top-Left Header: <logo> <app_name> (Minimal & Clean)
             Row(
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.align(Alignment.TopStart)
             ) {
-                for (i in 0 until 4) {
-                    val isFilled = i < enteredPin.length
-                    Box(
-                        modifier = Modifier
-                            .size(18.dp)
-                            .clip(CircleShape)
-                            .background(if (isFilled) primaryColor else androidx.compose.ui.graphics.Color.Transparent)
-                            .border(2.dp, if (isFilled) primaryColor else subtextColor.copy(alpha = 0.6f), CircleShape)
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            // Numeric Keypad Grid (1-9, C, 0, DEL) with Original 3D Layout Dimensions
-            Column(
-                verticalArrangement = Arrangement.spacedBy(14.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                val keys = listOf(
-                    listOf("1", "2", "3"),
-                    listOf("4", "5", "6"),
-                    listOf("7", "8", "9"),
-                    listOf("C", "0", "DEL")
-                )
-
-                for (row in keys) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(28.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        for (key in row) {
-                            val buttonAlpha = if (isLockedOut) 0.4f else 1.0f
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier = Modifier
-                                    .size(76.dp)
-                                    .alpha(buttonAlpha)
-                                    .clip(CircleShape)
-                                    .background(if (key == "DEL" || key == "C") surfaceColor.copy(alpha = 0.5f) else surfaceColor)
-                                    .border(2.dp, primaryColor.copy(alpha = 0.25f), CircleShape)
-                                    .clickable(enabled = !isLockedOut) {
-                                        when (key) {
-                                            "DEL" -> handleBackspace()
-                                            "C" -> {
-                                                enteredPin = ""
-                                                isError = false
-                                            }
-                                            else -> handleKeyPress(key)
-                                        }
-                                    }
-                            ) {
-                                if (key == "DEL") {
-                                    Icon(
-                                        imageVector = Icons.AutoMirrored.Filled.Backspace,
-                                        contentDescription = "Delete",
-                                        tint = subtextColor,
-                                        modifier = Modifier.size(24.dp)
-                                    )
-                                } else if (key == "C") {
-                                    Text(
-                                        text = "C",
-                                        style = MaterialTheme.typography.titleLarge.copy(
-                                            fontFamily = activeFontFamily,
-                                            fontWeight = FontWeight.Bold,
-                                            fontSize = 18.sp,
-                                            color = errorColor
-                                        )
-                                    )
-                                } else {
-                                    Text(
-                                        text = key,
-                                        style = MaterialTheme.typography.headlineMedium.copy(
-                                            fontFamily = activeFontFamily,
-                                            fontWeight = FontWeight.Bold,
-                                            fontSize = 22.sp,
-                                            color = textColor
-                                        )
-                                    )
-                                }
-                            }
-                        }
+                Surface(
+                    shape = CircleShape,
+                    color = primaryContainer,
+                    border = BorderStroke(1.5.dp, primaryColor.copy(alpha = 0.6f)),
+                    shadowElevation = 3.dp,
+                    modifier = Modifier.size(36.dp)
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            imageVector = Icons.Default.Book,
+                            contentDescription = "Daily Diary Logo",
+                            tint = primaryColor,
+                            modifier = Modifier.size(18.dp)
+                        )
                     }
                 }
-            }
 
-            Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.width(12.dp))
 
-            // Forgot PIN? Recovery Option (Always available, even during lockout!)
-            TextButton(
-                onClick = { showRecoveryDialog = true }
-            ) {
                 Text(
-                    text = "Forgot PIN?",
-                    style = MaterialTheme.typography.bodyMedium.copy(
+                    text = "Daily Diary",
+                    style = MaterialTheme.typography.titleMedium.copy(
                         fontFamily = activeFontFamily,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 15.sp,
-                        color = primaryColor
+                        fontSize = 18.sp,
+                        color = primaryColor,
+                        letterSpacing = 0.6.sp
                     )
                 )
+            }
+
+            // Center Section: 3D Lock Logo, PIN Indicators & Keypad
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .fillMaxWidth()
+                    .padding(top = 44.dp, bottom = 16.dp)
+                    .offset { IntOffset(shakeOffset.value.roundToInt(), 0) }
+            ) {
+                // 3D Rotating Lock Emblem (Compact 68dp)
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier.size(76.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(72.dp)
+                            .scale(auraScale)
+                            .alpha(auraAlpha)
+                            .clip(CircleShape)
+                            .background(primaryColor.copy(alpha = 0.35f))
+                    )
+
+                    Box(
+                        modifier = Modifier
+                            .size(62.dp)
+                            .graphicsLayer {
+                                this.rotationY = rotationY.value
+                                cameraDistance = 14f * density
+                            }
+                    ) {
+                        val currentAngle = (rotationY.value % 360f + 360f) % 360f
+                        val isBackSide = currentAngle in 90f..270f
+
+                        if (!isBackSide) {
+                            Surface(
+                                shape = emblemShape,
+                                color = primaryContainer,
+                                border = BorderStroke(1.5.dp, primaryColor),
+                                shadowElevation = 6.dp,
+                                modifier = Modifier.fillMaxSize()
+                            ) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Icon(
+                                        imageVector = Icons.Default.Book,
+                                        contentDescription = "Diary Logo",
+                                        tint = primaryColor,
+                                        modifier = Modifier.size(28.dp)
+                                    )
+                                }
+                            }
+                        } else {
+                            Surface(
+                                shape = emblemShape,
+                                color = primaryColor,
+                                border = BorderStroke(1.5.dp, primaryContainer),
+                                shadowElevation = 6.dp,
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .graphicsLayer {
+                                        this.rotationY = 180f
+                                    }
+                            ) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Icon(
+                                        imageVector = Icons.Default.Lock,
+                                        contentDescription = "Lock Logo",
+                                        tint = MaterialTheme.colorScheme.onPrimary,
+                                        modifier = Modifier.size(28.dp)
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                Text(
+                    text = "Welcome Back",
+                    style = MaterialTheme.typography.titleLarge.copy(
+                        fontFamily = activeFontFamily,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 20.sp,
+                        color = textColor
+                    )
+                )
+
+                Spacer(modifier = Modifier.height(6.dp))
+
+                Text(
+                    text = when {
+                        isLockedOut -> "Too many attempts! Locked for ${lockoutTimeSeconds}s"
+                        isError -> errorMessage
+                        else -> "Enter your 4-digit App Lock PIN"
+                    },
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        fontFamily = activeFontFamily,
+                        fontWeight = if (isLockedOut || isError) FontWeight.Bold else FontWeight.Medium,
+                        fontSize = 13.sp,
+                        color = if (isLockedOut || isError) errorColor else subtextColor
+                    ),
+                    textAlign = TextAlign.Center
+                )
+
+                Spacer(modifier = Modifier.height(26.dp))
+
+                // 4 PIN Dot Indicators
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(18.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    for (i in 0 until 4) {
+                        val isFilled = i < enteredPin.length
+                        Box(
+                            modifier = Modifier
+                                .size(14.dp)
+                                .clip(CircleShape)
+                                .background(if (isFilled) primaryColor else Color.Transparent)
+                                .border(1.5.dp, if (isFilled) primaryColor else subtextColor.copy(alpha = 0.6f), CircleShape)
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(26.dp))
+
+                // Responsive Numeric Keypad Grid with Generous Button Spacing
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    val keys = listOf(
+                        listOf("1", "2", "3"),
+                        listOf("4", "5", "6"),
+                        listOf("7", "8", "9"),
+                        listOf("C", "0", "DEL")
+                    )
+
+                    for (row in keys) {
+                        Row(
+                            horizontalArrangement = Arrangement.SpaceEvenly,
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth(0.92f)
+                        ) {
+                            for (key in row) {
+                                val buttonAlpha = if (isLockedOut) 0.4f else 1.0f
+                                Box(
+                                    contentAlignment = Alignment.Center,
+                                    modifier = Modifier
+                                        .size(buttonSize)
+                                        .alpha(buttonAlpha)
+                                        .clip(CircleShape)
+                                        .background(if (key == "DEL" || key == "C") surfaceColor.copy(alpha = 0.5f) else surfaceColor)
+                                        .border(1.5.dp, primaryColor.copy(alpha = 0.25f), CircleShape)
+                                        .clickable(enabled = !isLockedOut) {
+                                            when (key) {
+                                                "DEL" -> handleBackspace()
+                                                "C" -> {
+                                                    enteredPin = ""
+                                                    isError = false
+                                                }
+                                                else -> handleKeyPress(key)
+                                            }
+                                        }
+                                ) {
+                                    if (key == "DEL") {
+                                        Icon(
+                                            imageVector = Icons.AutoMirrored.Filled.Backspace,
+                                            contentDescription = "Delete",
+                                            tint = subtextColor,
+                                            modifier = Modifier.size(20.dp)
+                                        )
+                                    } else if (key == "C") {
+                                        Text(
+                                            text = "C",
+                                            style = MaterialTheme.typography.titleMedium.copy(
+                                                fontFamily = activeFontFamily,
+                                                fontWeight = FontWeight.Bold,
+                                                fontSize = 17.sp,
+                                                color = errorColor
+                                            )
+                                        )
+                                    } else {
+                                        Text(
+                                            text = key,
+                                            style = MaterialTheme.typography.titleLarge.copy(
+                                                fontFamily = activeFontFamily,
+                                                fontWeight = FontWeight.Bold,
+                                                fontSize = 20.sp,
+                                                color = textColor
+                                            )
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                // Forgot PIN? Recovery Option
+                TextButton(
+                    onClick = { showRecoveryDialog = true }
+                ) {
+                    Text(
+                        text = "Forgot PIN?",
+                        style = MaterialTheme.typography.labelLarge.copy(
+                            fontFamily = activeFontFamily,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 13.sp,
+                            color = primaryColor
+                        )
+                    )
+                }
             }
         }
     }
