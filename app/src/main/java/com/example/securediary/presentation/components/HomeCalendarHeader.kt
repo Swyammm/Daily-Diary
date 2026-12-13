@@ -58,33 +58,33 @@ fun HomeCalendarHeader(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 12.dp)
+            .padding(horizontal = 18.dp, vertical = 6.dp)
     ) {
-        // Month Year Header with Arrow (e.g. April 2026 >) - 15sp Bold Font
+        // Month Year Header with Arrow (e.g. April 2026 >)
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .clickable { onExpandMonthCalendar() }
-                .padding(vertical = 4.dp)
+                .padding(vertical = 2.dp)
         ) {
             Text(
                 text = monthYearStr,
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.Bold,
-                    fontSize = 15.sp,
+                    fontSize = 14.sp,
                     color = MaterialTheme.colorScheme.primary
                 )
             )
-            Spacer(modifier = Modifier.size(6.dp))
+            Spacer(modifier = Modifier.size(4.dp))
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                 contentDescription = "Expand Calendar",
                 tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(22.dp)
+                modifier = Modifier.size(18.dp)
             )
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
         // Week Calendar Header Grid (S M T W T F S and dates below)
         Row(
@@ -105,18 +105,19 @@ fun HomeCalendarHeader(
                     // Day of Week Letter (S, M, T, W, T, F, S)
                     Text(
                         text = dayLetters[index],
-                        style = MaterialTheme.typography.bodyMedium.copy(
+                        style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = FontWeight.Bold,
+                            fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.primary
                         )
                     )
 
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(4.dp))
 
-                    // Date Number (14sp without bold font)
+                    // Date Number
                     Box(
                         modifier = Modifier
-                            .size(38.dp)
+                            .size(32.dp)
                             .clip(CircleShape)
                             .background(
                                 color = when {
@@ -131,7 +132,7 @@ fun HomeCalendarHeader(
                             text = dayNum.toString(),
                             style = MaterialTheme.typography.bodyMedium.copy(
                                 fontWeight = FontWeight.Normal,
-                                fontSize = 14.sp,
+                                fontSize = 13.sp,
                                 color = when {
                                     isSelected -> MaterialTheme.colorScheme.onPrimary
                                     hasNote -> MaterialTheme.colorScheme.onPrimaryContainer

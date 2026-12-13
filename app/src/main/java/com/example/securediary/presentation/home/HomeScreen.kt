@@ -5,10 +5,7 @@ import android.app.TimePickerDialog
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -49,7 +46,6 @@ import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.FavoriteBorder
-import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -82,7 +78,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -123,12 +118,12 @@ fun CreateNotebookDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(20.dp),
         containerColor = MaterialTheme.colorScheme.surface,
         title = {
             Text(
                 text = "Create New Notebook",
-                style = MaterialTheme.typography.titleLarge.copy(
+                style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -141,14 +136,14 @@ fun CreateNotebookDialog(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(10.dp))
                 OutlinedTextField(
                     value = nameInput,
                     onValueChange = { nameInput = it },
                     placeholder = { Text("e.g. Personal, Work, Travel") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(14.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedContainerColor = MaterialTheme.colorScheme.surface,
                         unfocusedContainerColor = MaterialTheme.colorScheme.surface,
@@ -166,7 +161,7 @@ fun CreateNotebookDialog(
                     }
                 },
                 enabled = nameInput.isNotBlank(),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary
@@ -178,7 +173,7 @@ fun CreateNotebookDialog(
         dismissButton = {
             OutlinedButton(
                 onClick = onDismiss,
-                shape = RoundedCornerShape(14.dp)
+                shape = RoundedCornerShape(12.dp)
             ) {
                 Text("Cancel")
             }
@@ -215,7 +210,7 @@ fun ReminderPickerDialog(
         title = {
             Text(
                 text = "Set Reminder",
-                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
             )
         },
         text = {
@@ -224,28 +219,28 @@ fun ReminderPickerDialog(
                     text = "Choose date and time for your note reminder:",
                     style = MaterialTheme.typography.bodyMedium
                 )
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 Surface(
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(12.dp),
                     color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
                         text = formattedDateStr,
-                        style = MaterialTheme.typography.titleMedium.copy(
+                        style = MaterialTheme.typography.titleSmall.copy(
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
                         ),
-                        modifier = Modifier.padding(14.dp),
+                        modifier = Modifier.padding(10.dp),
                         textAlign = TextAlign.Center
                     )
                 }
 
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     OutlinedButton(
@@ -319,7 +314,7 @@ fun ReminderPickerDialog(
     )
 }
 
-/** 3D 360-degree Rotating Emblem for Home Screen TopBar */
+/** Compact 3D 360-degree Rotating Emblem for Home Screen TopBar */
 @Composable
 private fun TwoSidedHomeScreenLogo(
     modifier: Modifier = Modifier
@@ -340,7 +335,7 @@ private fun TwoSidedHomeScreenLogo(
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
-            .size(42.dp)
+            .size(36.dp)
             .graphicsLayer {
                 this.rotationY = rotationY.value
                 cameraDistance = 14f * density
@@ -354,7 +349,7 @@ private fun TwoSidedHomeScreenLogo(
                 shape = CircleShape,
                 color = primaryContainer,
                 border = BorderStroke(1.5.dp, primary.copy(alpha = 0.5f)),
-                shadowElevation = 4.dp,
+                shadowElevation = 3.dp,
                 modifier = Modifier.fillMaxSize()
             ) {
                 Box(contentAlignment = Alignment.Center) {
@@ -362,7 +357,7 @@ private fun TwoSidedHomeScreenLogo(
                         imageVector = Icons.Default.Book,
                         contentDescription = "Daily Diary Logo",
                         tint = primary,
-                        modifier = Modifier.size(22.dp)
+                        modifier = Modifier.size(18.dp)
                     )
                 }
             }
@@ -371,7 +366,7 @@ private fun TwoSidedHomeScreenLogo(
                 shape = CircleShape,
                 color = primary,
                 border = BorderStroke(1.5.dp, primaryContainer),
-                shadowElevation = 4.dp,
+                shadowElevation = 3.dp,
                 modifier = Modifier
                     .fillMaxSize()
                     .graphicsLayer {
@@ -383,7 +378,7 @@ private fun TwoSidedHomeScreenLogo(
                         imageVector = Icons.Default.Lock,
                         contentDescription = "Privacy Vault Lock",
                         tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(22.dp)
+                        modifier = Modifier.size(18.dp)
                     )
                 }
             }
@@ -514,13 +509,13 @@ fun HomeScreen(
                     if (isSelectionMode) {
                         Text(
                             text = "${uiState.selectedNoteIds.size} Selected",
-                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                         )
                     } else {
                         val titleShineProgress = remember { Animatable(0f) }
 
                         LaunchedEffect(Unit) {
-                            delay(400) // Trigger single-shot shine right when logo finishes rotation
+                            delay(400)
                             titleShineProgress.animateTo(
                                 targetValue = 1f,
                                 animationSpec = tween(durationMillis = 1400, easing = LinearEasing)
@@ -536,7 +531,7 @@ fun HomeScreen(
                                 colors = listOf(
                                     primaryColor,
                                     primaryColor,
-                                    Color.White,                        // Crisp light shimmer beam core!
+                                    Color.White,
                                     primaryColor,
                                     primaryColor
                                 ),
@@ -550,25 +545,25 @@ fun HomeScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             TwoSidedHomeScreenLogo()
 
-                            Spacer(modifier = Modifier.width(10.dp))
+                            Spacer(modifier = Modifier.width(8.dp))
 
                             Text(
                                 text = titleText,
                                 style = TextStyle(
-                                    fontFamily = MaterialTheme.typography.titleLarge.fontFamily,
+                                    fontFamily = MaterialTheme.typography.titleMedium.fontFamily,
                                     brush = titleShineBrush,
                                     fontWeight = FontWeight.ExtraBold,
-                                    fontSize = 22.sp,
+                                    fontSize = 19.sp,
                                     letterSpacing = 0.5.sp
                                 )
                             )
                             if (uiState.isPrivateUnlocked) {
-                                Spacer(modifier = Modifier.width(8.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
                                 Icon(
                                     imageVector = Icons.Default.Lock,
                                     contentDescription = "Private Mode",
                                     tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(18.dp)
+                                    modifier = Modifier.size(16.dp)
                                 )
                             }
                         }
@@ -595,7 +590,6 @@ fun HomeScreen(
                         }
                     }
 
-                    // Clean, Uniform Down Arrow Options Menu Button (Positioned immediately to the Left of Settings Icon!)
                     Box {
                         IconButton(
                             onClick = { showMenuDropdown = true }
@@ -607,16 +601,14 @@ fun HomeScreen(
                             )
                         }
 
-                        // Theme-Adaptive Dropdown Menu (Uniform Theme Colors)
                         DropdownMenu(
                             expanded = showMenuDropdown,
                             onDismissRequest = { showMenuDropdown = false },
-                            shape = RoundedCornerShape(20.dp),
+                            shape = RoundedCornerShape(18.dp),
                             containerColor = MaterialTheme.colorScheme.surface,
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
                             shadowElevation = 4.dp
                         ) {
-                            // Option 1: Layout Switcher (Grid View ↔ List View)
                             DropdownMenuItem(
                                 text = {
                                     Text(
@@ -637,7 +629,6 @@ fun HomeScreen(
                                 }
                             )
 
-                            // Option 2: Favorites Filter Toggle
                             DropdownMenuItem(
                                 text = {
                                     Text(
@@ -658,9 +649,8 @@ fun HomeScreen(
                                 }
                             )
 
-                            // Selection Options (Visible when 1 or more notes are selected)
                             if (isSelectionMode) {
-                                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                                HorizontalDivider(modifier = Modifier.padding(vertical = 2.dp))
 
                                 DropdownMenuItem(
                                     text = {
@@ -768,7 +758,6 @@ fun HomeScreen(
                         }
                     }
 
-                    // Settings Icon (Rightmost)
                     IconButton(onClick = onNavigateToSettings) {
                         Icon(
                             imageVector = Icons.Default.Settings,
@@ -790,11 +779,13 @@ fun HomeScreen(
                 },
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
-                shape = CircleShape
+                shape = CircleShape,
+                modifier = Modifier.size(52.dp)
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
-                    contentDescription = "New Note"
+                    contentDescription = "New Note",
+                    modifier = Modifier.size(24.dp)
                 )
             }
         }
@@ -803,7 +794,7 @@ fun HomeScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
-            contentPadding = PaddingValues(bottom = 88.dp)
+            contentPadding = PaddingValues(bottom = 72.dp)
         ) {
             // Interactive Week & Month Calendar Header
             item {
@@ -819,22 +810,22 @@ fun HomeScreen(
                 )
             }
 
-            // Date Filter & Write Entry Bar when a specific date is selected
+            // Date Filter & Write Entry Bar
             if (selectedDateMillis != null && selectedDateFormatted != null) {
                 item {
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 6.dp),
+                            .padding(horizontal = 16.dp, vertical = 3.dp),
                         colors = CardDefaults.cardColors(
                             containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
                         ),
-                        shape = RoundedCornerShape(20.dp)
+                        shape = RoundedCornerShape(16.dp)
                     ) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(12.dp),
+                                .padding(horizontal = 10.dp, vertical = 8.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -843,7 +834,7 @@ fun HomeScreen(
                             ) {
                                 Text(
                                     text = "Filtered by $selectedDateFormatted",
-                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
@@ -858,21 +849,21 @@ fun HomeScreen(
                             ) {
                                 OutlinedButton(
                                     onClick = { selectedDateMillis = null },
-                                    shape = RoundedCornerShape(14.dp),
-                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
+                                    shape = RoundedCornerShape(12.dp),
+                                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
                                 ) {
                                     Text("Reset", maxLines = 1, softWrap = false)
                                 }
-                                Spacer(modifier = Modifier.width(6.dp))
+                                Spacer(modifier = Modifier.width(4.dp))
                                 Button(
                                     onClick = {
                                         onNavigateToEditorWithDate(null, uiState.selectedNotebookId, uiState.isPrivateUnlocked, selectedDateMillis!!)
                                     },
-                                    shape = RoundedCornerShape(14.dp),
-                                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+                                    shape = RoundedCornerShape(12.dp),
+                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
                                 ) {
-                                    Icon(Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(16.dp))
-                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Icon(Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(14.dp))
+                                    Spacer(modifier = Modifier.width(3.dp))
                                     Text("Write", maxLines = 1, softWrap = false)
                                 }
                             }
@@ -880,8 +871,6 @@ fun HomeScreen(
                     }
                 }
             }
-
-
 
             // Search Bar
             item {
@@ -892,7 +881,8 @@ fun HomeScreen(
                     leadingIcon = {
                         Icon(
                             imageVector = Icons.Default.Search,
-                            contentDescription = "Search"
+                            contentDescription = "Search",
+                            modifier = Modifier.size(20.dp)
                         )
                     },
                     singleLine = true,
@@ -918,8 +908,8 @@ fun HomeScreen(
                     ),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 6.dp),
-                    shape = RoundedCornerShape(24.dp),
+                        .padding(horizontal = 16.dp, vertical = 3.dp),
+                    shape = RoundedCornerShape(20.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedContainerColor = MaterialTheme.colorScheme.surface,
                         unfocusedContainerColor = MaterialTheme.colorScheme.surface,
@@ -929,11 +919,11 @@ fun HomeScreen(
                 )
             }
 
-            // Notebook filter chips + (+ Create) Option (Hides "Archive Notes" from Home Chips)
+            // Notebook filter chips + (+ Create) Option
             item {
                 LazyRow(
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 3.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     item {
@@ -941,7 +931,7 @@ fun HomeScreen(
                             selected = uiState.selectedNotebookId == null,
                             onClick = { viewModel.selectNotebook(null) },
                             label = { Text("All Notes ($activeNotesCount)") },
-                            shape = RoundedCornerShape(18.dp),
+                            shape = RoundedCornerShape(16.dp),
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = MaterialTheme.colorScheme.primary,
                                 selectedLabelColor = MaterialTheme.colorScheme.onPrimary
@@ -953,7 +943,7 @@ fun HomeScreen(
                             selected = uiState.selectedNotebookId == nb.id,
                             onClick = { viewModel.selectNotebook(nb.id) },
                             label = { Text(nb.name) },
-                            shape = RoundedCornerShape(18.dp),
+                            shape = RoundedCornerShape(16.dp),
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = MaterialTheme.colorScheme.primary,
                                 selectedLabelColor = MaterialTheme.colorScheme.onPrimary
@@ -966,14 +956,14 @@ fun HomeScreen(
                             shape = CircleShape,
                             color = MaterialTheme.colorScheme.primary,
                             shadowElevation = 2.dp,
-                            modifier = Modifier.size(36.dp)
+                            modifier = Modifier.size(32.dp)
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     imageVector = Icons.Default.Add,
                                     contentDescription = "Create Notebook",
                                     tint = MaterialTheme.colorScheme.onPrimary,
-                                    modifier = Modifier.size(20.dp)
+                                    modifier = Modifier.size(18.dp)
                                 )
                             }
                         }
@@ -986,7 +976,7 @@ fun HomeScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 6.dp),
+                        .padding(horizontal = 16.dp, vertical = 3.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -997,7 +987,7 @@ fun HomeScreen(
                             uiState.isPrivateUnlocked -> "Private Entries"
                             else -> "Recent Entries"
                         },
-                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                     )
                     Text(
                         text = "${displayedNotes.size} notes",
@@ -1013,7 +1003,7 @@ fun HomeScreen(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(280.dp),
+                            .height(220.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         EmptyStateView(
@@ -1039,13 +1029,13 @@ fun HomeScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 6.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            .padding(horizontal = 16.dp, vertical = 3.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         // Left Column
                         Column(
                             modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             for (note in leftColumnNotes) {
                                 val notebookName = uiState.notebooks.find { it.id == note.notebookId }?.name
@@ -1073,7 +1063,7 @@ fun HomeScreen(
                         // Right Column
                         Column(
                             modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             for (note in rightColumnNotes) {
                                 val notebookName = uiState.notebooks.find { it.id == note.notebookId }?.name
@@ -1119,7 +1109,7 @@ fun HomeScreen(
                         },
                         onLongClick = { viewModel.toggleNoteSelection(note.id) },
                         onReminderClick = { reminderTargetNote = note },
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 3.dp)
                     )
                 }
             }

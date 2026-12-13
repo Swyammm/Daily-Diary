@@ -679,18 +679,18 @@ fun NoteEditorScreen(
                     placeholder = {
                         Text(
                             text = "Note Title",
-                            style = MaterialTheme.typography.headlineLarge.copy(
+                            style = MaterialTheme.typography.headlineMedium.copy(
                                 fontFamily = activeFontFamily,
                                 fontWeight = FontWeight.ExtraBold,
-                                fontSize = 32.sp,
+                                fontSize = 24.sp,
                                 color = textColor.copy(alpha = 0.4f)
                             )
                         )
                     },
-                    textStyle = MaterialTheme.typography.headlineLarge.copy(
+                    textStyle = MaterialTheme.typography.headlineMedium.copy(
                         fontFamily = activeFontFamily,
                         fontWeight = FontWeight.ExtraBold,
-                        fontSize = 32.sp,
+                        fontSize = 24.sp,
                         color = textColor
                     ),
                     modifier = Modifier.fillMaxWidth(),
@@ -706,7 +706,7 @@ fun NoteEditorScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 2.dp),
+                        .padding(horizontal = 12.dp, vertical = 1.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -729,7 +729,7 @@ fun NoteEditorScreen(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
                 // Render Attached Photos Section (Unlimited Photos)
                 if (photoUris.isNotEmpty()) {

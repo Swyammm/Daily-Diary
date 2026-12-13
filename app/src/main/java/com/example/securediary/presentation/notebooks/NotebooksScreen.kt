@@ -93,12 +93,12 @@ fun NotebooksScreen(
     if (notebookToRename != null) {
         AlertDialog(
             onDismissRequest = { notebookToRename = null },
-            shape = RoundedCornerShape(24.dp),
+            shape = RoundedCornerShape(20.dp),
             containerColor = MaterialTheme.colorScheme.surface,
             title = {
                 Text(
                     text = "Rename Notebook",
-                    style = MaterialTheme.typography.titleLarge.copy(
+                    style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -111,7 +111,7 @@ fun NotebooksScreen(
                     label = { Text("New Name") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(14.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedContainerColor = MaterialTheme.colorScheme.surface,
                         unfocusedContainerColor = MaterialTheme.colorScheme.surface,
@@ -123,21 +123,20 @@ fun NotebooksScreen(
             confirmButton = {
                 Button(
                     onClick = {
-                        val nb = notebookToRename
-                        if (nb != null && renameInput.isNotBlank()) {
-                            viewModel.renameNotebook(nb, renameInput)
+                        if (renameInput.isNotBlank() && notebookToRename != null) {
+                            viewModel.renameNotebook(notebookToRename!!, renameInput.trim())
                             notebookToRename = null
                         }
                     },
-                    shape = RoundedCornerShape(14.dp)
+                    shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text("Rename")
+                    Text("Save")
                 }
             },
             dismissButton = {
                 OutlinedButton(
                     onClick = { notebookToRename = null },
-                    shape = RoundedCornerShape(14.dp)
+                    shape = RoundedCornerShape(12.dp)
                 ) {
                     Text("Cancel")
                 }
@@ -146,39 +145,57 @@ fun NotebooksScreen(
     }
 
     if (notebookToDelete != null) {
-        val nb = notebookToDelete!!
         AlertDialog(
             onDismissRequest = { notebookToDelete = null },
-            shape = RoundedCornerShape(24.dp),
+            shape = RoundedCornerShape(20.dp),
             containerColor = MaterialTheme.colorScheme.surface,
             title = {
                 Text(
-                    text = "Delete '${nb.name}'?",
-                    style = MaterialTheme.typography.titleLarge.copy(
+                    text = "Delete Notebook",
+                    style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
+                        color = MaterialTheme.colorScheme.error
                     )
                 )
             },
             text = {
-                Text("Notes in this notebook will be moved to the Recycle Bin. Are you sure you want to delete this notebook permanently?")
+                Text(
+                    text = "What would you like to do with the notes inside '${notebookToDelete?.name}'?",
+                    style = MaterialTheme.typography.bodyMedium
+                )
             },
             confirmButton = {
-                Button(
-                    onClick = {
-                        viewModel.deleteNotebook(nb.id, DeleteNotebookAction.MOVE_NOTES_TO_RECYCLE_BIN)
-                        notebookToDelete = null
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
-                    shape = RoundedCornerShape(14.dp)
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Delete Permanently")
+                    Button(
+                        onClick = {
+                            viewModel.deleteNotebook(notebookToDelete!!.id, DeleteNotebookAction.REASSIGN_NOTES_TO_DEFAULT)
+                            notebookToDelete = null
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Text("Move Notes to Default")
+                    }
+                    Button(
+                        onClick = {
+                            viewModel.deleteNotebook(notebookToDelete!!.id, DeleteNotebookAction.MOVE_NOTES_TO_RECYCLE_BIN)
+                            notebookToDelete = null
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+                    ) {
+                        Text("Delete Notes Too")
+                    }
                 }
             },
             dismissButton = {
                 OutlinedButton(
                     onClick = { notebookToDelete = null },
-                    shape = RoundedCornerShape(14.dp)
+                    shape = RoundedCornerShape(12.dp)
                 ) {
                     Text("Cancel")
                 }
@@ -192,7 +209,7 @@ fun NotebooksScreen(
                 title = {
                     Text(
                         text = stringResource(R.string.nav_notebooks),
-                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                     )
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -210,9 +227,14 @@ fun NotebooksScreen(
             FloatingActionButton(
                 onClick = { showCreateDialog = true },
                 containerColor = MaterialTheme.colorScheme.primary,
-                shape = CircleShape
+                shape = CircleShape,
+                modifier = Modifier.size(52.dp)
             ) {
-                Icon(Icons.Default.Add, contentDescription = "New Notebook")
+                Icon(
+                    Icons.Default.Add,
+                    contentDescription = "New Notebook",
+                    modifier = Modifier.size(24.dp)
+                )
             }
         }
     ) { innerPadding ->
@@ -221,9 +243,9 @@ fun NotebooksScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
-            contentPadding = PaddingValues(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             items(uiState.notebooks, key = { it.id }) { notebook ->
                 var showMenu by remember { mutableStateOf(false) }
@@ -232,9 +254,9 @@ fun NotebooksScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(140.dp)
+                        .height(104.dp)
                         .clickable { onNavigateToNotebookDetail(notebook.id) },
-                    shape = RoundedCornerShape(20.dp),
+                    shape = RoundedCornerShape(16.dp),
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceVariant
                     ),
@@ -243,7 +265,7 @@ fun NotebooksScreen(
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(16.dp),
+                            .padding(10.dp),
                         verticalArrangement = Arrangement.SpaceBetween
                     ) {
                         Row(
@@ -253,7 +275,7 @@ fun NotebooksScreen(
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .size(40.dp)
+                                    .size(32.dp)
                                     .clip(CircleShape)
                                     .background(MaterialTheme.colorScheme.primaryContainer),
                                 contentAlignment = Alignment.Center
@@ -265,86 +287,55 @@ fun NotebooksScreen(
                                         else -> Icons.Default.Book
                                     },
                                     contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(18.dp)
                                 )
                             }
 
                             if (!isArchiveFolder) {
                                 Box {
-                                    IconButton(onClick = { showMenu = true }) {
+                                    IconButton(
+                                        onClick = { showMenu = true },
+                                        modifier = Modifier.size(28.dp)
+                                    ) {
                                         Icon(
                                             imageVector = Icons.Default.MoreVert,
-                                            contentDescription = "Options"
+                                            contentDescription = "Options",
+                                            modifier = Modifier.size(18.dp)
                                         )
                                     }
                                     DropdownMenu(
                                         expanded = showMenu,
                                         onDismissRequest = { showMenu = false },
-                                        shape = RoundedCornerShape(20.dp),
-                                        containerColor = MaterialTheme.colorScheme.surface,
-                                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                                        shape = RoundedCornerShape(16.dp)
                                     ) {
-                                        if (!notebook.isDefault) {
-                                            DropdownMenuItem(
-                                                text = { Text("Make Default", fontWeight = FontWeight.Medium) },
-                                                leadingIcon = { Icon(Icons.Default.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
-                                                onClick = {
-                                                    showMenu = false
-                                                    viewModel.setDefaultNotebook(notebook.id)
-                                                }
-                                            )
-                                        }
-
                                         DropdownMenuItem(
-                                            text = { Text("Rename", fontWeight = FontWeight.Medium) },
-                                            leadingIcon = { Icon(Icons.Default.Edit, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
+                                            text = { Text("Rename") },
+                                            leadingIcon = { Icon(Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(16.dp)) },
                                             onClick = {
-                                                showMenu = false
                                                 renameInput = notebook.name
                                                 notebookToRename = notebook
+                                                showMenu = false
                                             }
                                         )
-
-                                        if (!notebook.isDefault) {
-                                            DropdownMenuItem(
-                                                text = { Text("Delete Permanently", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Medium) },
-                                                leadingIcon = {
-                                                    Icon(
-                                                        Icons.Default.Delete,
-                                                        contentDescription = null,
-                                                        tint = MaterialTheme.colorScheme.error
-                                                    )
-                                                },
-                                                onClick = {
-                                                    showMenu = false
-                                                    notebookToDelete = notebook
-                                                }
-                                            )
-                                        }
-
                                         DropdownMenuItem(
-                                            text = { Text("Cancel", fontWeight = FontWeight.Medium) },
-                                            onClick = { showMenu = false }
+                                            text = { Text("Delete", color = MaterialTheme.colorScheme.error) },
+                                            leadingIcon = { Icon(Icons.Default.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(16.dp)) },
+                                            onClick = {
+                                                notebookToDelete = notebook
+                                                showMenu = false
+                                            }
                                         )
                                     }
                                 }
                             }
                         }
 
-                        Column {
-                            Text(
-                                text = notebook.name,
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                maxLines = 1
-                            )
-                            if (notebook.isDefault) {
-                                Text(
-                                    text = "Default",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                            }
-                        }
+                        Text(
+                            text = notebook.name,
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            maxLines = 1
+                        )
                     }
                 }
             }
