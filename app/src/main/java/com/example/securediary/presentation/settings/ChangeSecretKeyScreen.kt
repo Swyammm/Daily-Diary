@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -26,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -37,6 +40,10 @@ fun ChangeSecretKeyScreen(
     var oldKeyInput by remember { mutableStateOf("") }
     var newKeyInput by remember { mutableStateOf("") }
     var confirmNewKeyInput by remember { mutableStateOf("") }
+
+    var isOldKeyVisible by remember { mutableStateOf(false) }
+    var isNewKeyVisible by remember { mutableStateOf(false) }
+    var isConfirmNewKeyVisible by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
     Scaffold(
@@ -65,7 +72,15 @@ fun ChangeSecretKeyScreen(
                 },
                 label = { Text("Current Secret Key") },
                 singleLine = true,
-                visualTransformation = PasswordVisualTransformation(),
+                visualTransformation = if (isOldKeyVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                trailingIcon = {
+                    IconButton(onClick = { isOldKeyVisible = !isOldKeyVisible }) {
+                        Icon(
+                            imageVector = if (isOldKeyVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
+                            contentDescription = if (isOldKeyVisible) "Hide Password" else "Show Password"
+                        )
+                    }
+                },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp)
             )
@@ -80,7 +95,15 @@ fun ChangeSecretKeyScreen(
                 },
                 label = { Text("New Secret Key") },
                 singleLine = true,
-                visualTransformation = PasswordVisualTransformation(),
+                visualTransformation = if (isNewKeyVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                trailingIcon = {
+                    IconButton(onClick = { isNewKeyVisible = !isNewKeyVisible }) {
+                        Icon(
+                            imageVector = if (isNewKeyVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
+                            contentDescription = if (isNewKeyVisible) "Hide Password" else "Show Password"
+                        )
+                    }
+                },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp)
             )
@@ -95,7 +118,15 @@ fun ChangeSecretKeyScreen(
                 },
                 label = { Text("Confirm New Secret Key") },
                 singleLine = true,
-                visualTransformation = PasswordVisualTransformation(),
+                visualTransformation = if (isConfirmNewKeyVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                trailingIcon = {
+                    IconButton(onClick = { isConfirmNewKeyVisible = !isConfirmNewKeyVisible }) {
+                        Icon(
+                            imageVector = if (isConfirmNewKeyVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
+                            contentDescription = if (isConfirmNewKeyVisible) "Hide Password" else "Show Password"
+                        )
+                    }
+                },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp)
             )

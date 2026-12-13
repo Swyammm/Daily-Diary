@@ -62,12 +62,18 @@ import com.example.securediary.presentation.lock.EnterCurrentPinDialog
 import com.example.securediary.presentation.lock.ForgotPinRecoveryDialog
 import com.example.securediary.presentation.navigation.Screen
 
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material3.IconButton
+import androidx.compose.ui.text.input.VisualTransformation
+
 @Composable
 fun CreatePinDialog(
     onConfirm: (pin: String) -> Unit,
     onDismiss: () -> Unit
 ) {
     var pinInput by remember { mutableStateOf("") }
+    var isPinVisible by remember { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -96,7 +102,15 @@ fun CreatePinDialog(
                     label = { Text("4-Digit PIN Code") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                    visualTransformation = PasswordVisualTransformation(),
+                    visualTransformation = if (isPinVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                    trailingIcon = {
+                        IconButton(onClick = { isPinVisible = !isPinVisible }) {
+                            Icon(
+                                imageVector = if (isPinVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
+                                contentDescription = if (isPinVisible) "Hide PIN" else "Show PIN"
+                            )
+                        }
+                    },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp),
                     colors = OutlinedTextFieldDefaults.colors(

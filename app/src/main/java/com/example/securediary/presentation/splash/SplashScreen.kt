@@ -156,7 +156,8 @@ fun SplashScreen(
             animationSpec = tween(durationMillis = 1800, easing = LinearEasing)
         )
 
-        delay(350)
+        // Increased reading time so user can read full quote comfortably
+        delay(2400)
         onNavigateNext()
     }
 
@@ -348,7 +349,7 @@ fun SplashScreen(
             )
         }
 
-        // Bottom Section: Centered Quote with Generous Bottom Spacing
+        // Bottom Section: Centered Quote with Author Aligned to Bottom Right Corner
         Box(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
@@ -367,7 +368,7 @@ fun SplashScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 20.dp)
+                        .padding(horizontal = 24.dp)
                 ) {
                     Text(
                         text = "“$todayQuote”",
@@ -385,17 +386,20 @@ fun SplashScreen(
 
                     Spacer(modifier = Modifier.height(6.dp))
 
-                    Text(
-                        text = "— $quoteAuthor",
-                        style = TextStyle(
-                            fontFamily = activeFontFamily,
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 11.sp,
-                            color = primaryColor.copy(alpha = 0.85f),
-                            textAlign = TextAlign.Center
-                        ),
-                        textAlign = TextAlign.Center
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End
+                    ) {
+                        Text(
+                            text = "~ $quoteAuthor",
+                            style = TextStyle(
+                                fontFamily = activeFontFamily,
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 11.sp,
+                                color = primaryColor.copy(alpha = 0.85f)
+                            )
+                        )
+                    }
                 }
             }
         }
