@@ -89,8 +89,11 @@ fun NavGraph(
                     settingsViewModel.setLockoutExpirationTimestamp(timestamp)
                 },
                 onUnlocked = {
-                    navController.navigate(Screen.Home.route) {
-                        popUpTo(Screen.AppLock.route) { inclusive = true }
+                    val popped = navController.popBackStack()
+                    if (!popped) {
+                        navController.navigate(Screen.Home.route) {
+                            popUpTo(Screen.AppLock.route) { inclusive = true }
+                        }
                     }
                 }
             )
