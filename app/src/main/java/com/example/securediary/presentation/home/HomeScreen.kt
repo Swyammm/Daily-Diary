@@ -317,18 +317,19 @@ fun ReminderPickerDialog(
 /** Compact 3D 360-degree Rotating Emblem for Home Screen TopBar */
 @Composable
 private fun TwoSidedHomeScreenLogo(
+    isPrivateUnlocked: Boolean = false,
     modifier: Modifier = Modifier
 ) {
-    val rotationY = remember { Animatable(0f) }
+    val rotationY = remember { Animatable(if (isPrivateUnlocked) 180f else 0f) }
     val density = LocalDensity.current.density
     val primary = MaterialTheme.colorScheme.primary
     val primaryContainer = MaterialTheme.colorScheme.primaryContainer
 
-    LaunchedEffect(Unit) {
-        delay(300)
+    LaunchedEffect(isPrivateUnlocked) {
+        val target = if (isPrivateUnlocked) 180f else 360f
         rotationY.animateTo(
-            targetValue = 360f,
-            animationSpec = tween(durationMillis = 1600, easing = FastOutSlowInEasing)
+            targetValue = target,
+            animationSpec = tween(durationMillis = 1400, easing = FastOutSlowInEasing)
         )
     }
 
@@ -543,7 +544,7 @@ fun HomeScreen(
                         }
 
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            TwoSidedHomeScreenLogo()
+                            TwoSidedHomeScreenLogo(isPrivateUnlocked = uiState.isPrivateUnlocked)
 
                             Spacer(modifier = Modifier.width(8.dp))
 
@@ -557,15 +558,6 @@ fun HomeScreen(
                                     letterSpacing = 0.5.sp
                                 )
                             )
-                            if (uiState.isPrivateUnlocked) {
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Icon(
-                                    imageVector = Icons.Default.Lock,
-                                    contentDescription = "Private Mode",
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                            }
                         }
                     }
                 },
