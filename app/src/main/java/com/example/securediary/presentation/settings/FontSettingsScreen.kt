@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Card
@@ -43,7 +45,7 @@ fun FontSettingsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Font Settings", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)) },
+                title = { Text("Font Settings", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
@@ -56,12 +58,13 @@ fun FontSettingsScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(16.dp)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 14.dp, vertical = 8.dp)
         ) {
             Text(
                 text = "Select Default Diary Font",
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                modifier = Modifier.padding(bottom = 16.dp)
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                modifier = Modifier.padding(bottom = 8.dp)
             )
 
             FontFamilyOption.entries.forEach { fontOption ->
@@ -71,9 +74,9 @@ fun FontSettingsScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 6.dp)
+                        .padding(vertical = 4.dp)
                         .clickable { viewModel.setFontFamily(fontOption) },
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(14.dp),
                     colors = CardDefaults.cardColors(
                         containerColor = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant
                     )
@@ -81,21 +84,21 @@ fun FontSettingsScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(16.dp),
+                            .padding(10.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         RadioButton(
                             selected = isSelected,
                             onClick = { viewModel.setFontFamily(fontOption) }
                         )
-                        Spacer(modifier = Modifier.padding(horizontal = 8.dp))
+                        Spacer(modifier = Modifier.padding(horizontal = 4.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = fontOption.displayName,
-                                style = MaterialTheme.typography.titleMedium.copy(
+                                style = MaterialTheme.typography.titleSmall.copy(
                                     fontFamily = family,
                                     fontWeight = FontWeight.Bold,
-                                    fontSize = if (fontOption == FontFamilyOption.HANDWRITTEN) 22.sp else 18.sp
+                                    fontSize = if (fontOption == FontFamilyOption.HANDWRITTEN) 20.sp else 16.sp
                                 )
                             )
                             Text(
@@ -103,12 +106,12 @@ fun FontSettingsScreen(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
-                            Spacer(modifier = Modifier.height(4.dp))
+                            Spacer(modifier = Modifier.height(2.dp))
                             Text(
                                 text = "Dear Diary, every moment holds a story…",
                                 style = MaterialTheme.typography.bodyMedium.copy(
                                     fontFamily = family,
-                                    fontSize = if (fontOption == FontFamilyOption.HANDWRITTEN) 19.sp else 14.sp
+                                    fontSize = if (fontOption == FontFamilyOption.HANDWRITTEN) 17.sp else 13.sp
                                 ),
                                 color = MaterialTheme.colorScheme.primary
                             )
