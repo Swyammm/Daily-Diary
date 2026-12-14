@@ -208,8 +208,7 @@ fun NoteCard(
             Text(
                 text = note.title.ifBlank { "Untitled Note" },
                 style = MaterialTheme.typography.titleMedium.copy(
-                    fontWeight = FontWeight.Bold,
-                    fontSize = if (isGridLayout) 15.sp else 16.sp,
+                    fontWeight = FontWeight.SemiBold,
                     color = cardTextColor
                 ),
                 maxLines = 2,
@@ -227,9 +226,7 @@ fun NoteCard(
                     Text(
                         text = displayContent,
                         style = MaterialTheme.typography.bodyMedium.copy(
-                            color = cardSubtextColor,
-                            fontSize = if (isGridLayout) 12.sp else 13.sp,
-                            lineHeight = if (isGridLayout) 16.sp else 18.sp
+                            color = cardSubtextColor
                         ),
                         maxLines = if (isGridLayout) 6 else 2,
                         overflow = TextOverflow.Ellipsis
@@ -239,9 +236,7 @@ fun NoteCard(
                     Text(
                         text = "Photo Attached",
                         style = MaterialTheme.typography.bodyMedium.copy(
-                            color = cardSubtextColor,
-                            fontSize = if (isGridLayout) 12.sp else 13.sp,
-                            lineHeight = if (isGridLayout) 16.sp else 18.sp
+                            color = cardSubtextColor
                         ),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis

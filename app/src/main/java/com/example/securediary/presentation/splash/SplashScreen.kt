@@ -20,7 +20,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer    
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -349,7 +349,7 @@ fun SplashScreen(
             )
         }
 
-        // Bottom Section: Centered Quote with Author Aligned to Bottom Right Corner
+        // Bottom Section: Left-aligned Quote Paragraph with Author Aligned to Bottom Right Corner in BOLD
         Box(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
@@ -365,7 +365,7 @@ fun SplashScreen(
                 )
             ) {
                 Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
+                    horizontalAlignment = Alignment.Start,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 24.dp)
@@ -379,9 +379,10 @@ fun SplashScreen(
                             fontStyle = FontStyle.Italic,
                             fontSize = 13.sp,
                             lineHeight = 19.sp,
-                            textAlign = TextAlign.Center
+                            textAlign = TextAlign.Start
                         ),
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Start,
+                        modifier = Modifier.fillMaxWidth()
                     )
 
                     Spacer(modifier = Modifier.height(6.dp))
@@ -394,9 +395,9 @@ fun SplashScreen(
                             text = "~ $quoteAuthor",
                             style = TextStyle(
                                 fontFamily = activeFontFamily,
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = FontWeight.Bold,
                                 fontSize = 11.sp,
-                                color = primaryColor.copy(alpha = 0.85f)
+                                color = primaryColor
                             )
                         )
                     }
