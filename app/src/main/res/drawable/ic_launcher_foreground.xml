@@ -10,34 +10,12 @@
         android:fillColor="#22172B5E"
         android:pathData="M54,20 A36,36 0 1,1 53.9,20 Z"/>
 
-    <!-- Circular Disc Face (Pale Soft Ice-Blue #B5C8E3) -->
+    <!-- Circular Disc Face (Pale Soft Ice-Blue #B5C8E3) with Solid Navy Rim Border (#172B5E) -->
     <path
         android:fillColor="#B5C8E3"
-        android:pathData="M54,18 A36,36 0 1,1 53.9,18 Z"/>
-
-    <!-- Bottom-Right 3D Deep Royal Navy Shadow Bezel Arc (#172B5E) -->
-    <path
-        android:fillColor="#00000000"
         android:strokeColor="#172B5E"
-        android:strokeWidth="5.5"
-        android:strokeLineCap="round"
-        android:pathData="M90,54 A36,36 0 0,1 36.4,85.2"/>
-
-    <!-- Top-Left 3D Upper Specular Glass Highlight Bezel Arc (#FFFFFF) -->
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="4.5"
-        android:strokeAlpha="0.9"
-        android:strokeLineCap="round"
-        android:pathData="M18,54 A36,36 0 0,1 71.6,22.8"/>
-
-    <!-- Inner Subtle Bezel Ring Accent (#C3D5ED) -->
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#C3D5ED"
-        android:strokeWidth="1.5"
-        android:pathData="M54,19.5 A34.5,34.5 0 1,1 53.9,19.5 Z"/>
+        android:strokeWidth="3.5"
+        android:pathData="M54,18 A36,36 0 1,1 53.9,18 Z"/>
 
     <!-- Center Dark Royal Blue Book Icon (#172B5E / #193F96) -->
     <path
