@@ -5,14 +5,26 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Dark Royal Blue Standalone Book Cover (#172B5E) -->
+    <!-- Soft Ambient Drop Shadow under Circle -->
+    <path
+        android:fillColor="#22172B5E"
+        android:pathData="M54,16 A38,38 0 1,1 53.9,16 Z"/>
+
+    <!-- Circular Disc Face (Pale Soft Ice-Blue) with Solid Navy Rim Border -->
+    <path
+        android:fillColor="#F4F4F4"
+        android:strokeColor="#172B5E"
+        android:strokeWidth="3"
+        android:pathData="M54,14 A40,40 0 1,1 53.9,14 Z"/>
+
+    <!-- Larger Dark Royal Blue Book Icon (#172B5E) -->
     <path
         android:fillColor="#172B5E"
-        android:pathData="M41,27 H67 C71.42,27 75,30.58 75,35 V73 C75,77.42 71.42,81 67,81 H41 C36.58,81 33,77.42 33,73 V35 C33,30.58 36.58,27 41,27 Z"/>
+        android:pathData="M43,28 H65 C68.87,28 72,31.13 72,35 V73 C72,76.87 68.87,80 65,80 H43 C39.13,80 36,76.87 36,73 V35 C36,31.13 39.13,28 43,28 Z"/>
 
-    <!-- Light Ice Blue Bookmark Ribbon Cutout (#B5C8E3) with Clean V-Notch -->
+    <!-- Bookmark Ribbon Cutout (#7B9CD7) with Clean V-Notch -->
     <path
-        android:fillColor="#B5C8E3"
-        android:pathData="M41,27 H55 V51 L48,45 L41,51 Z"/>
+        android:fillColor="#7B9CD7"
+        android:pathData="M36,28 H49 V50 L42.5,44.5 L36,50 Z"/>
 
 </vector>
