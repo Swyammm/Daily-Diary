@@ -4,41 +4,41 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Subtle Outer Protective Halo Ring -->
+    <!-- Outer Ice Blue Circle Ring Accent -->
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#38BDF8"
-        android:strokeWidth="1.5"
-        android:strokeAlpha="0.4"
-        android:pathData="M54,16 A38,38 0 1,1 53.9,16 Z"/>
+        android:strokeColor="#2563EB"
+        android:strokeWidth="2.5"
+        android:pathData="M54,18 A36,36 0 1,1 53.9,18 Z"/>
 
-    <!-- Hardcover Diary Main Body (Deep Slate Navy #0F172A) -->
-    <path
-        android:fillColor="#0F172A"
-        android:pathData="M40,26 H70 C73.31,26 76,28.69 76,32 V76 C76,79.31 73.31,82 70,82 H40 C36.69,82 34,79.31 34,76 V32 C34,28.69 36.69,26 40,26 Z"/>
-
-    <!-- Inner Paper Block Page Layer (#E2E8F0) -->
-    <path
-        android:fillColor="#E2E8F0"
-        android:pathData="M70,30 H73 V78 H70 Z"/>
-
-    <!-- Spine Leather Cover Band (#1E3A8A Deep Navy) -->
+    <!-- Ice Blue Main Hardcover Body (#1E3A8A Deep Ice Blue) -->
     <path
         android:fillColor="#1E3A8A"
-        android:pathData="M40,26 H44 V82 H40 C36.69,82 34,79.31 34,76 V32 C34,28.69 36.69,26 40,26 Z"/>
+        android:pathData="M39,28 H69 C71.76,28 74,30.24 74,33 V75 C74,77.76 71.76,80 69,80 H39 C36.24,80 34,77.76 34,75 V33 C34,30.24 36.24,28 39,28 Z"/>
 
-    <!-- Metallic Gold Spine Seam Accent (#F59E0B) -->
+    <!-- Ice Blue Spine Band (#2563EB Royal Blue) -->
     <path
-        android:fillColor="#F59E0B"
-        android:pathData="M44,26 H45.5 V82 H44 Z"/>
+        android:fillColor="#2563EB"
+        android:pathData="M39,28 H44 V80 H39 C36.24,80 34,77.76 34,75 V33 C34,30.24 36.24,28 39,28 Z"/>
 
-    <!-- Silk Bookmark Ribbon (#38BDF8 Sky Blue) -->
+    <!-- Sky Blue Spine Seam (#38BDF8) -->
     <path
         android:fillColor="#38BDF8"
-        android:pathData="M54,26 H62 V50 L58,45.5 L54,50 Z"/>
+        android:pathData="M44,28 H45.5 V80 H44 Z"/>
 
-    <!-- Embossed Gold Clasp / Lock Emblem Accent (#F59E0B) -->
+    <!-- Sky Blue Silk Bookmark Ribbon (#38BDF8) -->
     <path
-        android:fillColor="#F59E0B"
-        android:pathData="M58,58 A4.5,4.5 0 1,1 57.9,58 Z"/>
+        android:fillColor="#38BDF8"
+        android:pathData="M53,28 H61 V50 L57,45.5 L53,50 Z"/>
+
+    <!-- Ice Blue White Cover Lines (#DBEAFE) -->
+    <path
+        android:fillColor="#DBEAFE"
+        android:pathData="M49,56 H67 C67.55,56 68,56.45 68,57 C68,57.55 67.55,58 67,58 H49 C48.45,58 48,57.55 48,57 C48,56.45 48.45,56 49,56 Z"/>
+    <path
+        android:fillColor="#DBEAFE"
+        android:pathData="M49,63 H63 C63.55,63 64,63.45 64,64 C64,64.55 63.55,65 63,65 H49 C48.45,65 48,64.55 48,64 C48,63.45 48.45,63 49,63 Z"/>
+    <path
+        android:fillColor="#DBEAFE"
+        android:pathData="M49,70 H59 C59.55,70 60,70.45 60,71 C60,71.55 59.55,72 59,72 H49 C48.45,72 48,71.55 48,71 C48,70.45 48.45,70 49,70 Z"/>
 </vector>
