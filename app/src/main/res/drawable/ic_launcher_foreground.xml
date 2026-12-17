@@ -4,41 +4,43 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Outer Ice Blue Circle Ring Accent -->
+
+    <!-- Squircle Container Base (Light Ice Blue #D9E8FC) -->
+    <path
+        android:fillColor="#D9E8FC"
+        android:pathData="M44,22 H64 C76.15,22 86,31.85 86,44 V64 C86,76.15 76.15,86 64,86 H44 C31.85,86 22,76.15 22,64 V44 C22,31.85 31.85,22 44,22 Z"/>
+
+    <!-- Bottom & Right Deep Navy 3D Rim Shadow (#1E3A8A / #2563EB) -->
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#2563EB"
-        android:strokeWidth="2.5"
-        android:pathData="M54,18 A36,36 0 1,1 53.9,18 Z"/>
+        android:strokeColor="#1E3A8A"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:pathData="M86,44 V64 C86,76.15 76.15,86 64,86 H44"/>
 
-    <!-- Ice Blue Main Hardcover Body (#1E3A8A Deep Ice Blue) -->
+    <!-- Top & Left Bright Shining White Highlight Rim (#FFFFFF) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M64,22 H44 C31.85,22 22,31.85 22,44 V64"/>
+
+    <!-- Inner Soft Blue Accent Rim Glow (#38BDF8) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="1.5"
+        android:pathData="M44,23.5 H64 C75.32,23.5 84.5,32.68 84.5,44 V64 C84.5,75.32 75.32,84.5 64,84.5 H44 C32.68,84.5 23.5,75.32 23.5,64 V44 C23.5,32.68 32.68,23.5 44,23.5 Z"/>
+
+    <!-- Center Deep Royal Navy Blue Book Icon (#1E3A8A) -->
     <path
         android:fillColor="#1E3A8A"
-        android:pathData="M39,28 H69 C71.76,28 74,30.24 74,33 V75 C74,77.76 71.76,80 69,80 H39 C36.24,80 34,77.76 34,75 V33 C34,30.24 36.24,28 39,28 Z"/>
+        android:pathData="M46,38 H62 C64.76,38 67,40.24 67,43 V65 C67,67.76 64.76,70 62,70 H46 C43.24,70 41,67.76 41,65 V43 C41,40.24 43.24,38 46,38 Z"/>
 
-    <!-- Ice Blue Spine Band (#2563EB Royal Blue) -->
+    <!-- Bookmark Ribbon Cutout (Light Ice Blue #E2EBFB matching container) -->
     <path
-        android:fillColor="#2563EB"
-        android:pathData="M39,28 H44 V80 H39 C36.24,80 34,77.76 34,75 V33 C34,30.24 36.24,28 39,28 Z"/>
+        android:fillColor="#E2EBFB"
+        android:pathData="M46,38 H54 V52 L50,48 L46,52 Z"/>
 
-    <!-- Sky Blue Spine Seam (#38BDF8) -->
-    <path
-        android:fillColor="#38BDF8"
-        android:pathData="M44,28 H45.5 V80 H44 Z"/>
-
-    <!-- Sky Blue Silk Bookmark Ribbon (#38BDF8) -->
-    <path
-        android:fillColor="#38BDF8"
-        android:pathData="M53,28 H61 V50 L57,45.5 L53,50 Z"/>
-
-    <!-- Ice Blue White Cover Lines (#DBEAFE) -->
-    <path
-        android:fillColor="#DBEAFE"
-        android:pathData="M49,56 H67 C67.55,56 68,56.45 68,57 C68,57.55 67.55,58 67,58 H49 C48.45,58 48,57.55 48,57 C48,56.45 48.45,56 49,56 Z"/>
-    <path
-        android:fillColor="#DBEAFE"
-        android:pathData="M49,63 H63 C63.55,63 64,63.45 64,64 C64,64.55 63.55,65 63,65 H49 C48.45,65 48,64.55 48,64 C48,63.45 48.45,63 49,63 Z"/>
-    <path
-        android:fillColor="#DBEAFE"
-        android:pathData="M49,70 H59 C59.55,70 60,70.45 60,71 C60,71.55 59.55,72 59,72 H49 C48.45,72 48,71.55 48,71 C48,70.45 48.45,70 49,70 Z"/>
 </vector>
