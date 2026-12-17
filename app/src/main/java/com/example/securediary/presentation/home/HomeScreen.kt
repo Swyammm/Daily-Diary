@@ -348,17 +348,17 @@ private fun TwoSidedHomeScreenLogo(
         if (!isBackSide) {
             Surface(
                 shape = CircleShape,
-                color = Color(0xFF1E3A8A),
-                border = BorderStroke(1.5.dp, Color(0xFF38BDF8)),
-                shadowElevation = 4.dp,
+                color = primaryContainer,
+                border = BorderStroke(1.5.dp, primary.copy(alpha = 0.5f)),
+                shadowElevation = 3.dp,
                 modifier = Modifier.fillMaxSize()
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = Icons.Default.Book,
-                        contentDescription = "Daily Diary Ice Blue Logo",
-                        tint = Color.White,
-                        modifier = Modifier.size(19.dp)
+                        contentDescription = "Daily Diary Logo",
+                        tint = primary,
+                        modifier = Modifier.size(18.dp)
                     )
                 }
             }

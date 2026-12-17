@@ -4,17 +4,17 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Thin Navy Circle Ring Accent (matching top-bar emblem) -->
+    <!-- Thin Deep Navy Circle Ring (Ice Blue Theme) -->
     <path
         android:fillColor="#00000000"
         android:strokeColor="#1E3A8A"
-        android:strokeWidth="2"
+        android:strokeWidth="2.5"
         android:pathData="M54,18 A36,36 0 1,1 53.9,18 Z"/>
-    <!-- Diary Book Cover (Deep Navy Blue #1E3A8A - exact Icons.Default.Book shape) -->
+    <!-- Ice Blue Diary Book Cover (Deep Navy Blue #1E3A8A - exact Icons.Default.Book shape) -->
     <path
         android:fillColor="#1E3A8A"
         android:pathData="M37,27 C34.24,27 32,29.24 32,32 L32,76 C32,78.76 34.24,81 37,81 L71,81 C73.76,81 76,78.76 76,76 L76,32 C76,29.24 73.76,27 71,27 Z"/>
-    <!-- Bookmark Ribbon Cutout (Light Ice Blue #DBEAFE) -->
+    <!-- Bookmark Ribbon (Light Ice Blue #DBEAFE) -->
     <path
         android:fillColor="#DBEAFE"
         android:pathData="M37,27 L50,27 L50,47 L43.5,43 L37,47 Z"/>
