@@ -4,8 +4,8 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Light Ice Blue Background matching attached image -->
+    <!-- Clean Pale Ice-Slate Background -->
     <path
-        android:fillColor="#B5C8E3"
+        android:fillColor="#E4ECF7"
         android:pathData="M0,0h108v108h-108z"/>
 </vector>

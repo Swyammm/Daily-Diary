@@ -1,30 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
+    android:width="181dp"
+    android:height="181dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
 
     <!-- Soft Ambient Drop Shadow under Circle -->
     <path
         android:fillColor="#22172B5E"
-        android:pathData="M54,16 A38,38 0 1,1 53.9,16 Z"/>
+        android:pathData="M54,20 A36,36 0 1,1 53.9,20 Z"/>
 
-    <!-- Circular Disc Face (Pale Soft Ice-Blue) with Solid Navy Rim Border -->
+    <!-- Circular Disc Face (Pale Soft Ice-Blue #B5C8E3) with Solid Navy Rim Border (#172B5E) -->
     <path
         android:fillColor="#F4F4F4"
-        android:strokeColor="#172B5E"
-        android:strokeWidth="3"
-        android:pathData="M54,14 A40,40 0 1,1 53.9,14 Z"/>
+        android:strokeColor="#00FFFFFF"
+        android:strokeWidth="3.5"
+        android:pathData="M54,18 A36,36 0 1,1 53.9,18 Z"/>
 
-    <!-- Larger Dark Royal Blue Book Icon (#172B5E) -->
+    <!-- Center Dark Royal Blue Book Icon (#172B5E / #193F96) -->
     <path
         android:fillColor="#172B5E"
-        android:pathData="M43,28 H65 C68.87,28 72,31.13 72,35 V73 C72,76.87 68.87,80 65,80 H43 C39.13,80 36,76.87 36,73 V35 C36,31.13 39.13,28 43,28 Z"/>
+        android:pathData="M45.5,37.5 H62.5 C65.0,37.5 67,39.5 67,42 V66 C67,68.5 65.0,70.5 62.5,70.5 H45.5 C43.0,70.5 41,68.5 41,66 V42 C41,39.5 43.0,37.5 45.5,37.5 Z"/>
 
-    <!-- Bookmark Ribbon Cutout (#7B9CD7) with Clean V-Notch -->
+    <!-- Bookmark Ribbon Cutout (#B5C8E3 matching disc face) with Clean V-Notch -->
     <path
         android:fillColor="#7B9CD7"
-        android:pathData="M36,28 H49 V50 L42.5,44.5 L36,50 Z"/>
+        android:pathData="M45.5,37.5 H53.5 V51.5 L49.5,47.5 L45.5,51.5 Z"/>
 
 </vector>
