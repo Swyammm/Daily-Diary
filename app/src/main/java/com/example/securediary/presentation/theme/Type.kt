@@ -26,47 +26,47 @@ fun getTypography(fontOption: FontFamilyOption): Typography {
         headlineLarge = TextStyle(
             fontFamily = family,
             fontWeight = FontWeight.Bold,
-            fontSize = 28.sp
+            fontSize = 32.sp
         ),
         headlineMedium = TextStyle(
             fontFamily = family,
             fontWeight = FontWeight.Bold,
-            fontSize = 24.sp
+            fontSize = 26.sp
         ),
         titleLarge = TextStyle(
             fontFamily = family,
             fontWeight = FontWeight.Bold,
-            fontSize = 20.sp
+            fontSize = 22.sp
         ),
         titleMedium = TextStyle(
             fontFamily = family,
             fontWeight = FontWeight.SemiBold,
-            fontSize = 17.sp
+            fontSize = 19.sp
         ),
         titleSmall = TextStyle(
             fontFamily = family,
             fontWeight = FontWeight.Bold,
-            fontSize = 15.sp
+            fontSize = 17.sp
         ),
         bodyLarge = TextStyle(
             fontFamily = family,
             fontWeight = FontWeight.Normal,
-            fontSize = 16.sp
+            fontSize = 17.sp
         ),
         bodyMedium = TextStyle(
             fontFamily = family,
             fontWeight = FontWeight.Normal,
-            fontSize = 14.sp
+            fontSize = 15.sp
         ),
         labelLarge = TextStyle(
             fontFamily = family,
             fontWeight = FontWeight.SemiBold,
-            fontSize = 14.sp
+            fontSize = 15.sp
         ),
         labelSmall = TextStyle(
             fontFamily = family,
             fontWeight = FontWeight.Normal,
-            fontSize = 12.sp
+            fontSize = 13.sp
         )
     )
 }
