@@ -106,7 +106,7 @@ fun HomeCalendarHeader(
                         text = dayLetters[index],
                         style = MaterialTheme.typography.titleSmall.copy(
                             fontWeight = FontWeight.Bold,
-                            fontSize = 14.sp,
+                            fontSize = 13.sp,
                             color = MaterialTheme.colorScheme.primary
                         )
                     )

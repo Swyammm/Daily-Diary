@@ -31,6 +31,7 @@ import androidx.compose.material.icons.automirrored.filled.FormatListBulleted
 import androidx.compose.material.icons.filled.AddPhotoAlternate
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
@@ -81,79 +82,55 @@ private val BumpToolbarShape = GenericShape { size, _ ->
     val width = size.width
     val height = size.height
     val cornerRadius = (size.height * 0.22f).coerceAtMost(50f)
-    val bumpHalfWidth = 85f // Broadened hill wave!
+    val bumpHalfWidth = 85f
     val bumpHeight = 34f
     val centerX = width / 2f
     val topY = bumpHeight
 
-    // Start top-left after rounded corner
     moveTo(cornerRadius, topY)
-
-    // Top line left of the hill bump
     lineTo(centerX - bumpHalfWidth, topY)
-
-    // Smooth broad bell-curve UP into the hill peak
     cubicTo(
         centerX - bumpHalfWidth * 0.55f, topY,
         centerX - bumpHalfWidth * 0.45f, 0f,
         centerX, 0f
     )
-
-    // Smooth broad bell-curve DOWN from the hill peak
     cubicTo(
         centerX + bumpHalfWidth * 0.45f, 0f,
         centerX + bumpHalfWidth * 0.55f, topY,
         centerX + bumpHalfWidth, topY
     )
-
-    // Top line right of the hill bump
     lineTo(width - cornerRadius, topY)
-
-    // Top-right corner
     arcTo(
         rect = Rect(width - 2 * cornerRadius, topY, width, topY + 2 * cornerRadius),
         startAngleDegrees = 270f,
         sweepAngleDegrees = 90f,
         forceMoveTo = false
     )
-
-    // Right edge
     lineTo(width, height - cornerRadius)
-
-    // Bottom-right corner
     arcTo(
         rect = Rect(width - 2 * cornerRadius, height - 2 * cornerRadius, width, height),
         startAngleDegrees = 0f,
         sweepAngleDegrees = 90f,
         forceMoveTo = false
     )
-
-    // Bottom edge
     lineTo(cornerRadius, height)
-
-    // Bottom-left corner
     arcTo(
         rect = Rect(0f, height - 2 * cornerRadius, 2 * cornerRadius, height),
         startAngleDegrees = 90f,
         sweepAngleDegrees = 90f,
         forceMoveTo = false
     )
-
-    // Left edge
     lineTo(0f, topY + cornerRadius)
-
-    // Top-left corner
     arcTo(
         rect = Rect(0f, topY, 2 * cornerRadius, topY + 2 * cornerRadius),
         startAngleDegrees = 180f,
         sweepAngleDegrees = 90f,
         forceMoveTo = false
     )
-
     close()
 }
 
-/** Interactive HSV Color Wheel Picker Dialog as requested */
+/** Interactive HSV Color Wheel Picker Dialog */
 @Composable
 fun ColorPickerDialog(
     initialColorHex: String,
@@ -195,7 +172,6 @@ fun ColorPickerDialog(
                 verticalArrangement = Arrangement.spacedBy(14.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                // Interactive 2D Color Wheel Canvas
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier.size(200.dp)
@@ -233,7 +209,6 @@ fun ColorPickerDialog(
                         val center = Offset(size.width / 2f, size.height / 2f)
                         val radius = size.width / 2f
 
-                        // Draw sweep gradient for Hue wheel
                         drawCircle(
                             brush = Brush.sweepGradient(
                                 colors = listOf(
@@ -246,7 +221,6 @@ fun ColorPickerDialog(
                             center = center
                         )
 
-                        // Radial gradient for Saturation (white center)
                         drawCircle(
                             brush = Brush.radialGradient(
                                 colors = listOf(Color.White, Color.Transparent),
@@ -257,7 +231,6 @@ fun ColorPickerDialog(
                             center = center
                         )
 
-                        // Handle selector dot
                         val handleRad = Math.toRadians(hue.toDouble())
                         val handleDist = saturation * radius
                         val handleX = center.x + (handleDist * cos(handleRad)).toFloat()
@@ -277,7 +250,6 @@ fun ColorPickerDialog(
                     }
                 }
 
-                // Brightness / Value Slider
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Text(
                         text = "Brightness",
@@ -291,7 +263,6 @@ fun ColorPickerDialog(
                     )
                 }
 
-                // Color Preview Badge (Without Hex text)
                 Box(
                     modifier = Modifier
                         .size(38.dp)
@@ -300,7 +271,6 @@ fun ColorPickerDialog(
                         .border(1.5.dp, MaterialTheme.colorScheme.outline, CircleShape)
                 )
 
-                // Quick Color Swatches
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.fillMaxWidth(),
@@ -366,10 +336,16 @@ fun RichTextFormatToolbar(
     var showListDropdown by remember { mutableStateOf(false) }
     var showColorDialog by remember { mutableStateOf(false) }
 
-    // Active selection state tracking (defaults to Normal 18sp)
+    var isBoldActive by remember { mutableStateOf(false) }
+    var isItalicActive by remember { mutableStateOf(false) }
+    var isUnderlineActive by remember { mutableStateOf(false) }
+
     var selectedSizeVal by remember { mutableStateOf("18") }
     var selectedFontOption by remember { mutableStateOf(FontFamilyOption.SYSTEM_DEFAULT.name) }
     var selectedColorHex by remember { mutableStateOf("#000000") }
+
+    val defaultIconColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val activeColor = MaterialTheme.colorScheme.primary
 
     if (showColorDialog) {
         ColorPickerDialog(
@@ -386,13 +362,12 @@ fun RichTextFormatToolbar(
         modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Collapsed Drop-Up Button Pill: "Tools" (Visible when toolbar is collapsed)
         if (!isExpanded) {
             Surface(
                 onClick = { isExpanded = true },
                 color = MaterialTheme.colorScheme.primaryContainer,
                 shape = RoundedCornerShape(24.dp),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)),
+                border = BorderStroke(1.dp, activeColor.copy(alpha = 0.5f)),
                 shadowElevation = 6.dp,
                 modifier = Modifier.padding(bottom = 4.dp)
             ) {
@@ -403,7 +378,7 @@ fun RichTextFormatToolbar(
                     Icon(
                         imageVector = Icons.Default.KeyboardArrowUp,
                         contentDescription = "Expand Tools",
-                        tint = MaterialTheme.colorScheme.primary,
+                        tint = activeColor,
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
@@ -411,14 +386,13 @@ fun RichTextFormatToolbar(
                         text = "Tools",
                         style = MaterialTheme.typography.labelMedium.copy(
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
+                            color = activeColor
                         )
                     )
                 }
             }
         }
 
-        // Expanded Broad Merged Custom Bump Surface Container
         AnimatedVisibility(
             visible = isExpanded,
             enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
@@ -436,7 +410,6 @@ fun RichTextFormatToolbar(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    // Integrated Top-Center Merged Arrow Handle (In the broad hill peak)
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
@@ -450,13 +423,12 @@ fun RichTextFormatToolbar(
                         Icon(
                             imageVector = Icons.Default.KeyboardArrowDown,
                             contentDescription = "Collapse Toolbar",
-                            tint = MaterialTheme.colorScheme.primary,
+                            tint = activeColor,
                             modifier = Modifier.size(20.dp)
                         )
                     }
 
-                    // Sub-Toolbar Revealed when 'FF' Master Button is Clicked!
-                    // ALL ITEMS PERFECTLY CENTERED IN A HARMONIOUS ROW!
+                    // Sub-Toolbar Revealed when 1st Master Option is Clicked
                     AnimatedVisibility(
                         visible = showFormatSubbar,
                         enter = slideInVertically(initialOffsetY = { it / 2 }) + fadeIn(),
@@ -466,29 +438,35 @@ fun RichTextFormatToolbar(
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                                    .padding(horizontal = 12.dp, vertical = 4.dp),
                                 horizontalArrangement = Arrangement.SpaceEvenly,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 // Sub-Icon 1: B (Bold)
                                 IconButton(
-                                    onClick = { onFormatAction("BOLD", null) },
-                                    modifier = Modifier.size(40.dp)
+                                    onClick = {
+                                        isBoldActive = !isBoldActive
+                                        onFormatAction("BOLD", null)
+                                    },
+                                    modifier = Modifier.size(38.dp)
                                 ) {
                                     Text(
                                         text = "B",
                                         style = MaterialTheme.typography.titleMedium.copy(
                                             fontWeight = FontWeight.Black,
                                             fontSize = 18.sp,
-                                            color = MaterialTheme.colorScheme.primary
+                                            color = if (isBoldActive) activeColor else defaultIconColor
                                         )
                                     )
                                 }
 
                                 // Sub-Icon 2: I (Italic)
                                 IconButton(
-                                    onClick = { onFormatAction("ITALIC", null) },
-                                    modifier = Modifier.size(40.dp)
+                                    onClick = {
+                                        isItalicActive = !isItalicActive
+                                        onFormatAction("ITALIC", null)
+                                    },
+                                    modifier = Modifier.size(38.dp)
                                 ) {
                                     Text(
                                         text = "I",
@@ -496,15 +474,18 @@ fun RichTextFormatToolbar(
                                             fontStyle = FontStyle.Italic,
                                             fontWeight = FontWeight.Bold,
                                             fontSize = 18.sp,
-                                            color = MaterialTheme.colorScheme.primary
+                                            color = if (isItalicActive) activeColor else defaultIconColor
                                         )
                                     )
                                 }
 
                                 // Sub-Icon 3: U (Underline)
                                 IconButton(
-                                    onClick = { onFormatAction("UNDERLINE", null) },
-                                    modifier = Modifier.size(40.dp)
+                                    onClick = {
+                                        isUnderlineActive = !isUnderlineActive
+                                        onFormatAction("UNDERLINE", null)
+                                    },
+                                    modifier = Modifier.size(38.dp)
                                 ) {
                                     Text(
                                         text = "U",
@@ -512,32 +493,33 @@ fun RichTextFormatToolbar(
                                             textDecoration = TextDecoration.Underline,
                                             fontWeight = FontWeight.Bold,
                                             fontSize = 18.sp,
-                                            color = MaterialTheme.colorScheme.primary
+                                            color = if (isUnderlineActive) activeColor else defaultIconColor
                                         )
                                     )
                                 }
 
-                                // Sub-Icon 4: Aa (Font Family Option with Selection Highlight)
+                                // Sub-Icon 4: Aa (Font Family Option)
                                 Box {
+                                    val isFontCustom = selectedFontOption != FontFamilyOption.SYSTEM_DEFAULT.name
                                     IconButton(
                                         onClick = { showFontDropdown = true },
-                                        modifier = Modifier.size(40.dp)
+                                        modifier = Modifier.size(38.dp)
                                     ) {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             Text(
                                                 text = "A",
                                                 style = MaterialTheme.typography.titleMedium.copy(
                                                     fontWeight = FontWeight.Bold,
-                                                    fontSize = 18.sp,
-                                                    color = MaterialTheme.colorScheme.primary
+                                                    fontSize = 17.sp,
+                                                    color = if (isFontCustom || showFontDropdown) activeColor else defaultIconColor
                                                 )
                                             )
                                             Text(
                                                 text = "a",
                                                 style = MaterialTheme.typography.titleMedium.copy(
                                                     fontWeight = FontWeight.Medium,
-                                                    fontSize = 14.sp,
-                                                    color = MaterialTheme.colorScheme.primary
+                                                    fontSize = 13.sp,
+                                                    color = if (isFontCustom || showFontDropdown) activeColor else defaultIconColor
                                                 )
                                             )
                                         }
@@ -568,7 +550,7 @@ fun RichTextFormatToolbar(
                                                             fontFamily = family,
                                                             fontSize = 16.sp,
                                                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                                            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                                                            color = if (isSelected) activeColor else MaterialTheme.colorScheme.onSurface
                                                         )
                                                     },
                                                     onClick = {
@@ -582,11 +564,12 @@ fun RichTextFormatToolbar(
                                     }
                                 }
 
-                                // Sub-Icon 5: TT (Well-Adjusted Font Size Option)
+                                // Sub-Icon 5: TT (Font Size Option)
                                 Box {
+                                    val isSizeCustom = selectedSizeVal != "18"
                                     IconButton(
                                         onClick = { showSizeDropdown = true },
-                                        modifier = Modifier.size(40.dp)
+                                        modifier = Modifier.size(38.dp)
                                     ) {
                                         Row(
                                             verticalAlignment = Alignment.CenterVertically,
@@ -596,16 +579,16 @@ fun RichTextFormatToolbar(
                                                 text = "T",
                                                 style = MaterialTheme.typography.titleMedium.copy(
                                                     fontWeight = FontWeight.ExtraBold,
-                                                    fontSize = 19.sp,
-                                                    color = MaterialTheme.colorScheme.primary
+                                                    fontSize = 18.sp,
+                                                    color = if (isSizeCustom || showSizeDropdown) activeColor else defaultIconColor
                                                 )
                                             )
                                             Text(
                                                 text = "T",
                                                 style = MaterialTheme.typography.titleMedium.copy(
                                                     fontWeight = FontWeight.Bold,
-                                                    fontSize = 13.sp,
-                                                    color = MaterialTheme.colorScheme.primary
+                                                    fontSize = 12.sp,
+                                                    color = if (isSizeCustom || showSizeDropdown) activeColor else defaultIconColor
                                                 )
                                             )
                                         }
@@ -642,7 +625,7 @@ fun RichTextFormatToolbar(
                                                             text = label,
                                                             fontSize = sizeVal.toInt().sp,
                                                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                                            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                                                            color = if (isSelected) activeColor else MaterialTheme.colorScheme.onSurface
                                                         )
                                                     },
                                                     onClick = {
@@ -656,30 +639,35 @@ fun RichTextFormatToolbar(
                                     }
                                 }
 
-                                // Sub-Icon 6: Rounded Color Adjuster Wheel (Font Color)
+                                // Sub-Icon 6: Color Picker
                                 IconButton(
                                     onClick = { showColorDialog = true },
-                                    modifier = Modifier.size(40.dp)
+                                    modifier = Modifier.size(38.dp)
                                 ) {
-                                    val currentColor = if (selectedColorHex == "#000000") MaterialTheme.colorScheme.primary else Color(android.graphics.Color.parseColor(selectedColorHex))
+                                    val isColorCustom = selectedColorHex != "#000000"
+                                    val currentColor = if (isColorCustom) Color(android.graphics.Color.parseColor(selectedColorHex)) else defaultIconColor
 
                                     Box(
                                         contentAlignment = Alignment.Center,
                                         modifier = Modifier
-                                            .size(26.dp)
+                                            .size(24.dp)
                                             .clip(CircleShape)
                                             .border(
                                                 width = 2.dp,
-                                                brush = Brush.sweepGradient(
-                                                    colors = listOf(
-                                                        Color(0xFFE11D48),
-                                                        Color(0xFF2563EB),
-                                                        Color(0xFF16A34A),
-                                                        Color(0xFFD97706),
-                                                        Color(0xFF9333EA),
-                                                        Color(0xFFE11D48)
+                                                brush = if (isColorCustom) {
+                                                    Brush.sweepGradient(
+                                                        colors = listOf(
+                                                            Color(0xFFE11D48),
+                                                            Color(0xFF2563EB),
+                                                            Color(0xFF16A34A),
+                                                            Color(0xFFD97706),
+                                                            Color(0xFF9333EA),
+                                                            Color(0xFFE11D48)
+                                                        )
                                                     )
-                                                ),
+                                                } else {
+                                                    Brush.horizontalGradient(listOf(defaultIconColor.copy(alpha = 0.5f), defaultIconColor.copy(alpha = 0.5f)))
+                                                },
                                                 shape = CircleShape
                                             )
                                             .padding(3.dp)
@@ -701,43 +689,37 @@ fun RichTextFormatToolbar(
                         }
                     }
 
-                    // Main Bottom Action Bar: [FF Master Button] | [Lists] | [Insert Image]
+                    // Main Bottom Action Bar: [1st Option: Elegant Typography Formatting Badge] | [Lists] | [Insert Image]
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 24.dp, vertical = 6.dp),
+                            .padding(horizontal = 24.dp, vertical = 4.dp),
                         horizontalArrangement = Arrangement.SpaceEvenly,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        // MASTER FORMATTING BUTTON: FF (Clean, Flat, Big F & Small F)
-                        IconButton(
+                        // 1ST TOOL OPTION: Elegant Typography Formatting Badge (Text Format / Text Fields Icon)
+                        Surface(
                             onClick = { showFormatSubbar = !showFormatSubbar },
-                            modifier = Modifier.size(42.dp)
+                            shape = RoundedCornerShape(12.dp),
+                            color = if (showFormatSubbar) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
+                            border = if (showFormatSubbar) BorderStroke(1.dp, activeColor.copy(alpha = 0.4f)) else null,
+                            modifier = Modifier.padding(2.dp)
                         ) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.Center
+                                horizontalArrangement = Arrangement.Center,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)
                             ) {
-                                Text(
-                                    text = "F",
-                                    style = MaterialTheme.typography.titleMedium.copy(
-                                        fontWeight = FontWeight.Black,
-                                        fontSize = 19.sp,
-                                        color = if (showFormatSubbar) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                )
-                                Text(
-                                    text = "F",
-                                    style = MaterialTheme.typography.titleMedium.copy(
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = 13.sp,
-                                        color = if (showFormatSubbar) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
+                                Icon(
+                                    imageVector = Icons.Default.TextFields,
+                                    contentDescription = "Format Text",
+                                    tint = if (showFormatSubbar) activeColor else defaultIconColor,
+                                    modifier = Modifier.size(20.dp)
                                 )
                             }
                         }
 
-                        // Lists Button
+                        // 2nd Tool Option: Lists Button (Uniform Default Color & Active Highlight)
                         Box {
                             IconButton(
                                 onClick = { showListDropdown = true },
@@ -746,7 +728,7 @@ fun RichTextFormatToolbar(
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Filled.FormatListBulleted,
                                     contentDescription = "Lists",
-                                    tint = MaterialTheme.colorScheme.primary
+                                    tint = if (showListDropdown) activeColor else defaultIconColor
                                 )
                             }
 
@@ -788,7 +770,7 @@ fun RichTextFormatToolbar(
                             }
                         }
 
-                        // Insert Image Button
+                        // 3rd Tool Option: Insert Image Button (Uniform Default Color)
                         IconButton(
                             onClick = onInsertImage,
                             modifier = Modifier.size(38.dp)
@@ -796,7 +778,7 @@ fun RichTextFormatToolbar(
                             Icon(
                                 imageVector = Icons.Default.AddPhotoAlternate,
                                 contentDescription = "Insert Image",
-                                tint = MaterialTheme.colorScheme.primary
+                                tint = defaultIconColor
                             )
                         }
                     }

@@ -922,8 +922,8 @@ fun HomeScreen(
                         FilterChip(
                             selected = uiState.selectedNotebookId == null,
                             onClick = { viewModel.selectNotebook(null) },
-                            label = { Text("All Notes ($activeNotesCount)", style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, fontWeight = FontWeight.Medium)) },
-                            shape = RoundedCornerShape(12.dp),
+                            label = { Text("All Notes ($activeNotesCount)", style = MaterialTheme.typography.labelSmall.copy(fontSize = 15.sp, fontWeight = FontWeight.Medium)) },
+                            shape = RoundedCornerShape(15.dp),
                             modifier = Modifier.height(32.dp),
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = MaterialTheme.colorScheme.primary,
@@ -935,8 +935,8 @@ fun HomeScreen(
                         FilterChip(
                             selected = uiState.selectedNotebookId == nb.id,
                             onClick = { viewModel.selectNotebook(nb.id) },
-                            label = { Text(nb.name, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, fontWeight = FontWeight.Medium)) },
-                            shape = RoundedCornerShape(12.dp),
+                            label = { Text(nb.name, style = MaterialTheme.typography.labelSmall.copy(fontSize = 15.sp, fontWeight = FontWeight.Medium)) },
+                            shape = RoundedCornerShape(15.dp),
                             modifier = Modifier.height(32.dp),
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = MaterialTheme.colorScheme.primary,
