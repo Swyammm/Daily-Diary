@@ -248,7 +248,7 @@ fun AppLockScreen(
                 .verticalScroll(scrollState)
                 .padding(horizontal = 24.dp, vertical = 20.dp)
         ) {
-            // Top-Left Header: <logo> <app_name> (Minimal & Clean)
+            // Top-Left Header: <logo> <app_name> (Matching Settings Screen Header & Emblem)
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.align(Alignment.TopStart)
@@ -257,15 +257,15 @@ fun AppLockScreen(
                     shape = CircleShape,
                     color = primaryContainer,
                     border = BorderStroke(1.5.dp, primaryColor.copy(alpha = 0.6f)),
-                    shadowElevation = 3.dp,
-                    modifier = Modifier.size(36.dp)
+                    shadowElevation = 4.dp,
+                    modifier = Modifier.size(40.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = Icons.Default.Book,
                             contentDescription = "Daily Diary Logo",
                             tint = primaryColor,
-                            modifier = Modifier.size(18.dp)
+                            modifier = Modifier.size(20.dp)
                         )
                     }
                 }
@@ -274,10 +274,9 @@ fun AppLockScreen(
 
                 Text(
                     text = "Daily Diary",
-                    style = MaterialTheme.typography.titleMedium.copy(
+                    style = MaterialTheme.typography.titleLarge.copy(
                         fontFamily = activeFontFamily,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 18.sp,
                         color = primaryColor,
                         letterSpacing = 0.6.sp
                     )

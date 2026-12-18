@@ -336,7 +336,7 @@ private fun TwoSidedHomeScreenLogo(
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
-            .size(36.dp)
+            .size(40.dp)
             .graphicsLayer {
                 this.rotationY = rotationY.value
                 cameraDistance = 14f * density
@@ -358,7 +358,7 @@ private fun TwoSidedHomeScreenLogo(
                         imageVector = Icons.Default.Book,
                         contentDescription = "Daily Diary Logo",
                         tint = primary,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(20.dp)
                     )
                 }
             }
@@ -379,7 +379,7 @@ private fun TwoSidedHomeScreenLogo(
                         imageVector = Icons.Default.Lock,
                         contentDescription = "Privacy Vault Lock",
                         tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(20.dp)
                     )
                 }
             }

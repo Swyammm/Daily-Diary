@@ -331,7 +331,7 @@ fun SplashScreen(
 
             Spacer(modifier = Modifier.width(16.dp))
 
-            // 2. Title "Daily Diary" NEXT TO LOGO with Minimal 24sp Font
+            // 2. Title "Daily Diary" NEXT TO LOGO (Matching Settings Screen Headline Font Hierarchy)
             val currentRevealedCount = revealedLettersCount.value.roundToInt().coerceIn(0, fullTitleText.length)
             val visibleTitlePart = fullTitleText.take(currentRevealedCount)
 
@@ -341,7 +341,7 @@ fun SplashScreen(
                     fontFamily = activeFontFamily,
                     brush = titleShineBrush,
                     fontWeight = FontWeight.ExtraBold,
-                    fontSize = 24.sp,
+                    fontSize = 28.sp,
                     letterSpacing = 0.6.sp,
                     textAlign = TextAlign.Start
                 ),
