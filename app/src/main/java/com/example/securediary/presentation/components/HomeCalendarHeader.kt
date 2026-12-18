@@ -27,7 +27,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.text.SimpleDateFormat
 import java.util.Calendar
-import java.util.Date
 import java.util.Locale
 
 @Composable
@@ -58,35 +57,35 @@ fun HomeCalendarHeader(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 18.dp, vertical = 8.dp)
+            .padding(horizontal = 18.dp, vertical = 6.dp)
     ) {
-        // Prominent Month Year Header with Arrow (e.g. April 2026 >) - 21sp Bold
+        // Month Year Header with Arrow (e.g. April 2026 >) - Decreased by 3px to 18sp
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .clickable { onExpandMonthCalendar() }
-                .padding(vertical = 4.dp)
+                .padding(vertical = 3.dp)
         ) {
             Text(
                 text = monthYearStr,
-                style = MaterialTheme.typography.titleLarge.copy(
+                style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.Bold,
-                    fontSize = 21.sp,
+                    fontSize = 18.sp,
                     color = MaterialTheme.colorScheme.primary
                 )
             )
-            Spacer(modifier = Modifier.size(6.dp))
+            Spacer(modifier = Modifier.size(5.dp))
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                 contentDescription = "Expand Calendar",
                 tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(20.dp)
             )
         }
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        // Week Calendar Header Grid (S M T W T F S and dates below)
+        // Week Calendar Header Grid - Increased Day Letters & Date Numbers for visual balance!
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -102,22 +101,22 @@ fun HomeCalendarHeader(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier.clickable { onDateSelect(dayCal.timeInMillis) }
                 ) {
-                    // Day of Week Letter (S, M, T, W, T, F, S)
+                    // Day of Week Letter (S, M, T, W, T, F, S) - Increased to 14sp Bold
                     Text(
                         text = dayLetters[index],
-                        style = MaterialTheme.typography.labelSmall.copy(
+                        style = MaterialTheme.typography.titleSmall.copy(
                             fontWeight = FontWeight.Bold,
-                            fontSize = 11.sp,
+                            fontSize = 14.sp,
                             color = MaterialTheme.colorScheme.primary
                         )
                     )
 
                     Spacer(modifier = Modifier.height(4.dp))
 
-                    // Date Number
+                    // Date Number - Increased Circle Size to 36dp and Font to 15sp
                     Box(
                         modifier = Modifier
-                            .size(32.dp)
+                            .size(36.dp)
                             .clip(CircleShape)
                             .background(
                                 color = when {
@@ -130,9 +129,9 @@ fun HomeCalendarHeader(
                     ) {
                         Text(
                             text = dayNum.toString(),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                fontWeight = FontWeight.Normal,
-                                fontSize = 13.sp,
+                            style = MaterialTheme.typography.bodyLarge.copy(
+                                fontWeight = if (isSelected || hasNote) FontWeight.Bold else FontWeight.Medium,
+                                fontSize = 15.sp,
                                 color = when {
                                     isSelected -> MaterialTheme.colorScheme.onPrimary
                                     hasNote -> MaterialTheme.colorScheme.onPrimaryContainer

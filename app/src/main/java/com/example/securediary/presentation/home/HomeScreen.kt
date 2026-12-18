@@ -914,7 +914,7 @@ fun HomeScreen(
             // Notebook filter chips + (+ Create) Option
             item {
                 LazyRow(
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 3.dp),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 2.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -922,8 +922,9 @@ fun HomeScreen(
                         FilterChip(
                             selected = uiState.selectedNotebookId == null,
                             onClick = { viewModel.selectNotebook(null) },
-                            label = { Text("All Notes ($activeNotesCount)") },
-                            shape = RoundedCornerShape(16.dp),
+                            label = { Text("All Notes ($activeNotesCount)", style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, fontWeight = FontWeight.Medium)) },
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.height(32.dp),
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = MaterialTheme.colorScheme.primary,
                                 selectedLabelColor = MaterialTheme.colorScheme.onPrimary
@@ -934,8 +935,9 @@ fun HomeScreen(
                         FilterChip(
                             selected = uiState.selectedNotebookId == nb.id,
                             onClick = { viewModel.selectNotebook(nb.id) },
-                            label = { Text(nb.name) },
-                            shape = RoundedCornerShape(16.dp),
+                            label = { Text(nb.name, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, fontWeight = FontWeight.Medium)) },
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.height(32.dp),
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = MaterialTheme.colorScheme.primary,
                                 selectedLabelColor = MaterialTheme.colorScheme.onPrimary
@@ -948,14 +950,14 @@ fun HomeScreen(
                             shape = CircleShape,
                             color = MaterialTheme.colorScheme.primary,
                             shadowElevation = 2.dp,
-                            modifier = Modifier.size(32.dp)
+                            modifier = Modifier.size(28.dp)
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     imageVector = Icons.Default.Add,
                                     contentDescription = "Create Notebook",
                                     tint = MaterialTheme.colorScheme.onPrimary,
-                                    modifier = Modifier.size(18.dp)
+                                    modifier = Modifier.size(16.dp)
                                 )
                             }
                         }

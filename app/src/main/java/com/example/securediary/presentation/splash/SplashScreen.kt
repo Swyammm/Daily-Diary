@@ -341,7 +341,7 @@ fun SplashScreen(
                     fontFamily = activeFontFamily,
                     brush = titleShineBrush,
                     fontWeight = FontWeight.ExtraBold,
-                    fontSize = 34.sp,
+                    fontSize = 25.sp,
                     letterSpacing = 0.6.sp,
                     textAlign = TextAlign.Start
                 ),

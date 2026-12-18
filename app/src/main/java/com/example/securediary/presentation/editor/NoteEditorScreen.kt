@@ -507,18 +507,19 @@ fun NoteEditorScreen(
                         val currentNotebookName = uiState.notebooks.find { it.id == uiState.notebookId }?.name ?: "Notebook"
                         Surface(
                             onClick = { showNotebookDropdown = true },
-                            shape = RoundedCornerShape(16.dp),
+                            shape = RoundedCornerShape(12.dp),
                             color = MaterialTheme.colorScheme.primaryContainer,
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
                         ) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
                             ) {
                                 Text(
                                     text = currentNotebookName,
-                                    style = MaterialTheme.typography.titleMedium.copy(
+                                    style = MaterialTheme.typography.titleSmall.copy(
                                         fontWeight = FontWeight.Bold,
+                                        fontSize = 14.sp,
                                         color = MaterialTheme.colorScheme.primary
                                     ),
                                     fontFamily = activeFontFamily
