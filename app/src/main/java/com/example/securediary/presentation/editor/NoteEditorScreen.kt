@@ -198,6 +198,8 @@ fun NoteEditorScreen(
         viewModel.onContentChange(combined)
     }
 
+    var activeTypingStyle by remember { mutableStateOf(SpanStyle()) }
+
     // Auto-continue lists on Enter and break list / move to previous line on Backspace
     fun handleTextValueChange(newValue: TextFieldValue) {
         val oldAnnotated = contentTextFieldValue.annotatedString
@@ -271,10 +273,26 @@ fun NoteEditorScreen(
             }
         }
 
-        // Standard typing or editing text -> remap span styles to preserve all font colors, sizes, and font families!
+        // Standard typing or editing text -> apply activeTypingStyle if present for newly typed characters!
         val remappedAnnotated = remapSpanStyles(oldAnnotated, newText, contentTextFieldValue.selection, newValue.selection)
-        contentTextFieldValue = TextFieldValue(annotatedString = remappedAnnotated, selection = newValue.selection)
-        notifyContentChange(remappedAnnotated, photoUris)
+        val finalAnnotated = if (newText.length > oldText.length && activeTypingStyle != SpanStyle()) {
+            val builder = AnnotatedString.Builder()
+            builder.append(remappedAnnotated.text)
+            for (range in remappedAnnotated.spanStyles) {
+                builder.addStyle(range.item, range.start, range.end)
+            }
+            val insertedStart = oldCursor.coerceIn(0, remappedAnnotated.length)
+            val insertedEnd = cursor.coerceIn(0, remappedAnnotated.length)
+            if (insertedStart < insertedEnd) {
+                builder.addStyle(activeTypingStyle, insertedStart, insertedEnd)
+            }
+            builder.toAnnotatedString()
+        } else {
+            remappedAnnotated
+        }
+
+        contentTextFieldValue = TextFieldValue(annotatedString = finalAnnotated, selection = newValue.selection)
+        notifyContentChange(finalAnnotated, photoUris)
     }
 
     // Helper for List Formatting (Bullet, Arrow, Numbering, Roman)
@@ -315,7 +333,24 @@ fun NoteEditorScreen(
         notifyContentChange(remapped, photoUris)
     }
 
-    // Apply rich formatting ONLY AND ONLY to currently selected text range
+    fun findWordRange(text: String, cursor: Int): Pair<Int, Int> {
+        if (text.isEmpty()) return Pair(0, 0)
+        val pos = cursor.coerceIn(0, text.length)
+
+        var start = pos
+        while (start > 0 && !text[start - 1].isWhitespace()) {
+            start--
+        }
+
+        var end = pos
+        while (end < text.length && !text[end].isWhitespace()) {
+            end++
+        }
+
+        return Pair(start, end)
+    }
+
+    // Apply rich formatting to selected range, word at cursor, or active typing style (NO selection error!)
     fun applyFormatToSelection(action: String, param: String? = null) {
         val currentAnnotated = contentTextFieldValue.annotatedString
         val selection = contentTextFieldValue.selection
@@ -325,110 +360,136 @@ fun NoteEditorScreen(
             return
         }
 
-        if (selection.collapsed) {
-            Toast.makeText(context, "Please select text first to apply formatting", Toast.LENGTH_SHORT).show()
-            return
+        val (start, end) = if (!selection.collapsed) {
+            Pair(selection.start.coerceIn(0, currentAnnotated.length), selection.end.coerceIn(0, currentAnnotated.length))
+        } else {
+            findWordRange(currentAnnotated.text, selection.start)
         }
 
-        val start = selection.start.coerceIn(0, currentAnnotated.length)
-        val end = selection.end.coerceIn(0, currentAnnotated.length)
-        if (start >= end) return
+        if (start < end) {
+            // Check if selection / word ALREADY HAS target style for toggle ON / OFF functionality
+            var isAlreadyBold = false
+            var isAlreadyItalic = false
+            var isAlreadyUnderline = false
+            var isAlreadyStrike = false
 
-        // Check if selection ALREADY HAS target style for toggle ON / OFF functionality
-        var isAlreadyBold = false
-        var isAlreadyItalic = false
-        var isAlreadyUnderline = false
-        var isAlreadyStrike = false
-
-        for (range in currentAnnotated.spanStyles) {
-            val s = range.item
-            if (range.start <= start && range.end >= end) {
-                if (s.fontWeight == FontWeight.Bold) isAlreadyBold = true
-                if (s.fontStyle == FontStyle.Italic) isAlreadyItalic = true
-                if (s.textDecoration?.contains(TextDecoration.Underline) == true) isAlreadyUnderline = true
-                if (s.textDecoration?.contains(TextDecoration.LineThrough) == true) isAlreadyStrike = true
+            for (range in currentAnnotated.spanStyles) {
+                val s = range.item
+                if (range.start <= start && range.end >= end) {
+                    if (s.fontWeight == FontWeight.Bold) isAlreadyBold = true
+                    if (s.fontStyle == FontStyle.Italic) isAlreadyItalic = true
+                    if (s.textDecoration?.contains(TextDecoration.Underline) == true) isAlreadyUnderline = true
+                    if (s.textDecoration?.contains(TextDecoration.LineThrough) == true) isAlreadyStrike = true
+                }
             }
+
+            val builder = AnnotatedString.Builder()
+            builder.append(currentAnnotated.text)
+
+            // Clear existing conflicting span styles over selection so font family, color, and size replace cleanly
+            for (range in currentAnnotated.spanStyles) {
+                val s = range.item
+                val rStart = range.start
+                val rEnd = range.end
+                val overlaps = rStart < end && rEnd > start
+
+                if (!overlaps) {
+                    builder.addStyle(s, rStart, rEnd)
+                } else {
+                    if (rStart < start) builder.addStyle(s, rStart, start)
+                    if (rEnd > end) builder.addStyle(s, end, rEnd)
+
+                    val cleanedStyle = when (action) {
+                        "BOLD" -> s.copy(fontWeight = null)
+                        "ITALIC" -> s.copy(fontStyle = null)
+                        "UNDERLINE", "STRIKE" -> s.copy(textDecoration = null)
+                        "FONT" -> s.copy(fontFamily = null)
+                        "COLOR" -> s.copy(color = Color.Unspecified)
+                        "SIZE", "SIZE_INCREASE", "SIZE_DECREASE" -> s.copy(fontSize = androidx.compose.ui.unit.TextUnit.Unspecified)
+                        else -> s
+                    }
+                    builder.addStyle(cleanedStyle, start, end)
+                }
+            }
+
+            // Apply new style (or toggle OFF if already applied!)
+            when (action) {
+                "BOLD" -> {
+                    if (!isAlreadyBold) {
+                        builder.addStyle(SpanStyle(fontWeight = FontWeight.Bold), start, end)
+                    }
+                }
+                "ITALIC" -> {
+                    if (!isAlreadyItalic) {
+                        builder.addStyle(SpanStyle(fontStyle = FontStyle.Italic), start, end)
+                    }
+                }
+                "UNDERLINE" -> {
+                    if (!isAlreadyUnderline) {
+                        builder.addStyle(SpanStyle(textDecoration = TextDecoration.Underline), start, end)
+                    }
+                }
+                "STRIKE" -> {
+                    if (!isAlreadyStrike) {
+                        builder.addStyle(SpanStyle(textDecoration = TextDecoration.LineThrough), start, end)
+                    }
+                }
+                "SIZE" -> {
+                    val sizeVal = param?.toFloatOrNull() ?: 18f
+                    currentSelectedFontSize = sizeVal
+                    builder.addStyle(SpanStyle(fontSize = sizeVal.sp), start, end)
+                }
+                "FONT" -> {
+                    val fontName = param ?: FontFamilyOption.SYSTEM_DEFAULT.name
+                    val fontOpt = try { FontFamilyOption.valueOf(fontName) } catch (_: Exception) { null }
+                    if (fontOpt != null) {
+                        val family: FontFamily = fontFamilyOptionMap[fontOpt] ?: getFontFamily(FontFamilyOption.SYSTEM_DEFAULT)
+                        builder.addStyle(SpanStyle(fontFamily = family), start, end)
+                    }
+                }
+                "COLOR" -> {
+                    val hex = param ?: "#000000"
+                    val parsedColor = if (hex == "#000000") Color.Unspecified else Color(android.graphics.Color.parseColor(hex))
+                    if (parsedColor != Color.Unspecified) {
+                        builder.addStyle(SpanStyle(color = parsedColor), start, end)
+                    }
+                }
+            }
+
+            val updatedAnnotated = builder.toAnnotatedString()
+            contentTextFieldValue = TextFieldValue(
+                annotatedString = updatedAnnotated,
+                selection = selection
+            )
+            notifyContentChange(updatedAnnotated, photoUris)
+        } else {
+            // Toggle active typing style for new characters typed at cursor position
+            val currentStyle = activeTypingStyle
+            val newStyle = when (action) {
+                "BOLD" -> currentStyle.copy(fontWeight = if (currentStyle.fontWeight == FontWeight.Bold) null else FontWeight.Bold)
+                "ITALIC" -> currentStyle.copy(fontStyle = if (currentStyle.fontStyle == FontStyle.Italic) null else FontStyle.Italic)
+                "UNDERLINE" -> currentStyle.copy(textDecoration = if (currentStyle.textDecoration == TextDecoration.Underline) null else TextDecoration.Underline)
+                "STRIKE" -> currentStyle.copy(textDecoration = if (currentStyle.textDecoration == TextDecoration.LineThrough) null else TextDecoration.LineThrough)
+                "SIZE" -> {
+                    val sizeVal = param?.toFloatOrNull() ?: 18f
+                    currentSelectedFontSize = sizeVal
+                    currentStyle.copy(fontSize = sizeVal.sp)
+                }
+                "FONT" -> {
+                    val fontName = param ?: FontFamilyOption.SYSTEM_DEFAULT.name
+                    val fontOpt = try { FontFamilyOption.valueOf(fontName) } catch (_: Exception) { null }
+                    val family: FontFamily? = if (fontOpt != null) fontFamilyOptionMap[fontOpt] ?: getFontFamily(FontFamilyOption.SYSTEM_DEFAULT) else null
+                    currentStyle.copy(fontFamily = family)
+                }
+                "COLOR" -> {
+                    val hex = param ?: "#000000"
+                    val parsedColor = if (hex == "#000000") Color.Unspecified else Color(android.graphics.Color.parseColor(hex))
+                    currentStyle.copy(color = parsedColor)
+                }
+                else -> currentStyle
+            }
+            activeTypingStyle = newStyle
         }
-
-        val builder = AnnotatedString.Builder()
-        builder.append(currentAnnotated.text)
-
-        // Clear existing conflicting span styles over selection so font family, color, and size replace cleanly
-        for (range in currentAnnotated.spanStyles) {
-            val s = range.item
-            val rStart = range.start
-            val rEnd = range.end
-            val overlaps = rStart < end && rEnd > start
-
-            if (!overlaps) {
-                builder.addStyle(s, rStart, rEnd)
-            } else {
-                if (rStart < start) builder.addStyle(s, rStart, start)
-                if (rEnd > end) builder.addStyle(s, end, rEnd)
-
-                val cleanedStyle = when (action) {
-                    "BOLD" -> s.copy(fontWeight = null)
-                    "ITALIC" -> s.copy(fontStyle = null)
-                    "UNDERLINE", "STRIKE" -> s.copy(textDecoration = null)
-                    "FONT" -> s.copy(fontFamily = null)
-                    "COLOR" -> s.copy(color = Color.Unspecified)
-                    "SIZE", "SIZE_INCREASE", "SIZE_DECREASE" -> s.copy(fontSize = androidx.compose.ui.unit.TextUnit.Unspecified)
-                    else -> s
-                }
-                builder.addStyle(cleanedStyle, start, end)
-            }
-        }
-
-        // Apply new style (or toggle OFF if already applied!)
-        when (action) {
-            "BOLD" -> {
-                if (!isAlreadyBold) {
-                    builder.addStyle(SpanStyle(fontWeight = FontWeight.Bold), start, end)
-                }
-            }
-            "ITALIC" -> {
-                if (!isAlreadyItalic) {
-                    builder.addStyle(SpanStyle(fontStyle = FontStyle.Italic), start, end)
-                }
-            }
-            "UNDERLINE" -> {
-                if (!isAlreadyUnderline) {
-                    builder.addStyle(SpanStyle(textDecoration = TextDecoration.Underline), start, end)
-                }
-            }
-            "STRIKE" -> {
-                if (!isAlreadyStrike) {
-                    builder.addStyle(SpanStyle(textDecoration = TextDecoration.LineThrough), start, end)
-                }
-            }
-            "SIZE" -> {
-                val sizeVal = param?.toFloatOrNull() ?: 18f
-                currentSelectedFontSize = sizeVal
-                builder.addStyle(SpanStyle(fontSize = sizeVal.sp), start, end)
-            }
-            "FONT" -> {
-                val fontName = param ?: FontFamilyOption.SYSTEM_DEFAULT.name
-                val fontOpt = try { FontFamilyOption.valueOf(fontName) } catch (_: Exception) { null }
-                if (fontOpt != null) {
-                    val family: FontFamily = fontFamilyOptionMap[fontOpt] ?: getFontFamily(FontFamilyOption.SYSTEM_DEFAULT)
-                    builder.addStyle(SpanStyle(fontFamily = family), start, end)
-                }
-            }
-            "COLOR" -> {
-                val hex = param ?: "#000000"
-                val parsedColor = if (hex == "#000000") Color.Unspecified else Color(android.graphics.Color.parseColor(hex))
-                if (parsedColor != Color.Unspecified) {
-                    builder.addStyle(SpanStyle(color = parsedColor), start, end)
-                }
-            }
-        }
-
-        val updatedAnnotated = builder.toAnnotatedString()
-        contentTextFieldValue = TextFieldValue(
-            annotatedString = updatedAnnotated,
-            selection = selection
-        )
-        notifyContentChange(updatedAnnotated, photoUris)
     }
 
     // Image Picker Launcher (Copies FULL photo into private app storage so gallery deletion never affects the app!)
