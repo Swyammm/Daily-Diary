@@ -551,10 +551,10 @@ fun HomeScreen(
                             Text(
                                 text = titleText,
                                 style = TextStyle(
-                                    fontFamily = MaterialTheme.typography.titleMedium.fontFamily,
+                                    fontFamily = MaterialTheme.typography.titleLarge.fontFamily,
                                     brush = titleShineBrush,
                                     fontWeight = FontWeight.ExtraBold,
-                                    fontSize = 19.sp,
+                                    fontSize = 23.sp,
                                     letterSpacing = 0.5.sp
                                 )
                             )
