@@ -106,7 +106,7 @@ fun NoteCard(
         colors = CardDefaults.cardColors(
             containerColor = cardBgColor
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
     ) {
         Column(
             modifier = Modifier
@@ -116,7 +116,7 @@ fun NoteCard(
                     color = if (isSelected) MaterialTheme.colorScheme.primary else cardAccentColor.copy(alpha = 0.25f),
                     shape = RoundedCornerShape(18.dp)
                 )
-                .padding(if (isGridLayout) 10.dp else 12.dp)
+                .padding(if (isGridLayout) 14.dp else 16.dp)
         ) {
             // Top Row: Selection Check / Date Pill + Subtle Pin & Favorite Indicators
             Row(
@@ -134,31 +134,31 @@ fun NoteCard(
                             imageVector = if (isSelected) Icons.Filled.CheckCircle else Icons.Outlined.Circle,
                             contentDescription = "Selection",
                             tint = if (isSelected) MaterialTheme.colorScheme.primary else cardSubtextColor,
-                            modifier = Modifier.size(20.dp)
+                            modifier = Modifier.size(22.dp)
                         )
                     }
 
                     // Top Left: Date Badge Pill
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(12.dp),
                         color = cardAccentColor.copy(alpha = 0.15f)
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.CalendarToday,
                                 contentDescription = null,
                                 tint = cardTextColor,
-                                modifier = Modifier.size(11.dp)
+                                modifier = Modifier.size(13.dp)
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
                                 text = fullDateStr,
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     fontWeight = FontWeight.Medium,
-                                    fontSize = if (isGridLayout) 10.sp else 11.sp,
+                                    fontSize = if (isGridLayout) 11.sp else 13.sp,
                                     color = cardTextColor
                                 ),
                                 maxLines = 1,
@@ -180,7 +180,7 @@ fun NoteCard(
                             imageVector = Icons.Filled.PushPin,
                             contentDescription = "Pinned",
                             tint = cardAccentColor,
-                            modifier = Modifier.size(14.dp)
+                            modifier = Modifier.size(16.dp)
                         )
                     }
 
@@ -189,59 +189,59 @@ fun NoteCard(
                             imageVector = Icons.Default.Unarchive,
                             contentDescription = "Archived (Move Outside)",
                             tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(15.dp)
+                            modifier = Modifier.size(17.dp)
                         )
                     } else if (note.isFavorite) {
                         Icon(
                             imageVector = Icons.Filled.Favorite,
                             contentDescription = "Favorite",
                             tint = favoriteColor,
-                            modifier = Modifier.size(14.dp)
+                            modifier = Modifier.size(16.dp)
                         )
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
-            // Title
+            // Title - Bigger prominent font!
             Text(
                 text = note.title.ifBlank { "Untitled Note" },
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.Bold,
-                    fontSize = if (isGridLayout) 15.sp else 16.sp,
+                    fontSize = if (isGridLayout) 18.sp else 21.sp,
                     color = cardTextColor
                 ),
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
 
-            // Content Preview
+            // Content Preview - Bigger body font!
             if (showPreview && note.content.isNotBlank()) {
                 val displayContent = note.content
                     .replace("!\\s*\\[.*?\\]\\(.*?\\)".toRegex(), "")
                     .replace("<!--STYLES:\\[(.*?)\\]-->".toRegex(), "")
                     .trim()
                 if (displayContent.isNotBlank()) {
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = displayContent,
                         style = MaterialTheme.typography.bodyMedium.copy(
                             color = cardSubtextColor,
-                            fontSize = if (isGridLayout) 12.sp else 13.sp,
-                            lineHeight = if (isGridLayout) 16.sp else 18.sp
+                            fontSize = if (isGridLayout) 14.sp else 16.sp,
+                            lineHeight = if (isGridLayout) 19.sp else 22.sp
                         ),
                         maxLines = if (isGridLayout) 6 else 2,
                         overflow = TextOverflow.Ellipsis
                     )
                 } else if (note.content.contains("!\\s*\\[.*?\\]\\(.*?\\)".toRegex())) {
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = "Photo Attached",
                         style = MaterialTheme.typography.bodyMedium.copy(
                             color = cardSubtextColor,
-                            fontSize = if (isGridLayout) 12.sp else 13.sp,
-                            lineHeight = if (isGridLayout) 16.sp else 18.sp
+                            fontSize = if (isGridLayout) 14.sp else 16.sp,
+                            lineHeight = if (isGridLayout) 19.sp else 22.sp
                         ),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -249,7 +249,7 @@ fun NoteCard(
                 }
             }
 
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
             // Bottom Row: Reminder Badge + Time Spent Clock Badge
             Row(
@@ -259,26 +259,26 @@ fun NoteCard(
             ) {
                 if (reminderDateStr != null) {
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(12.dp),
                         color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.7f),
                         onClick = { onReminderClick?.invoke() }
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
+                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.NotificationsActive,
                                 contentDescription = "Reminder",
                                 tint = MaterialTheme.colorScheme.onTertiaryContainer,
-                                modifier = Modifier.size(11.dp)
+                                modifier = Modifier.size(13.dp)
                             )
-                            Spacer(modifier = Modifier.width(3.dp))
+                            Spacer(modifier = Modifier.width(4.dp))
                             Text(
                                 text = reminderDateStr,
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     fontWeight = FontWeight.Bold,
-                                    fontSize = if (isGridLayout) 9.sp else 10.sp,
+                                    fontSize = if (isGridLayout) 10.sp else 12.sp,
                                     color = MaterialTheme.colorScheme.onTertiaryContainer
                                 )
                             )
@@ -289,25 +289,25 @@ fun NoteCard(
                 }
 
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(12.dp),
                     color = cardAccentColor.copy(alpha = 0.18f)
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.Schedule,
                             contentDescription = "Time spent",
                             tint = cardTextColor,
-                            modifier = Modifier.size(12.dp)
+                            modifier = Modifier.size(14.dp)
                         )
-                        Spacer(modifier = Modifier.width(3.dp))
+                        Spacer(modifier = Modifier.width(4.dp))
                         Text(
                             text = note.formattedTimeSpent,
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontWeight = FontWeight.Bold,
-                                fontSize = if (isGridLayout) 9.sp else 10.sp,
+                                fontSize = if (isGridLayout) 10.sp else 12.sp,
                                 color = cardTextColor
                             )
                         )

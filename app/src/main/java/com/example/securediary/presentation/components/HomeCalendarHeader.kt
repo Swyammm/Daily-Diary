@@ -58,29 +58,29 @@ fun HomeCalendarHeader(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 18.dp, vertical = 6.dp)
+            .padding(horizontal = 18.dp, vertical = 8.dp)
     ) {
-        // Month Year Header with Arrow (e.g. April 2026 >)
+        // Prominent Month Year Header with Arrow (e.g. April 2026 >) - 21sp Bold
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .clickable { onExpandMonthCalendar() }
-                .padding(vertical = 2.dp)
+                .padding(vertical = 4.dp)
         ) {
             Text(
                 text = monthYearStr,
-                style = MaterialTheme.typography.titleMedium.copy(
+                style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.Bold,
-                    fontSize = 14.sp,
+                    fontSize = 21.sp,
                     color = MaterialTheme.colorScheme.primary
                 )
             )
-            Spacer(modifier = Modifier.size(4.dp))
+            Spacer(modifier = Modifier.size(6.dp))
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                 contentDescription = "Expand Calendar",
                 tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(18.dp)
+                modifier = Modifier.size(24.dp)
             )
         }
 

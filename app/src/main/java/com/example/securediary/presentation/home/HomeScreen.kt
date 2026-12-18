@@ -546,16 +546,16 @@ fun HomeScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             TwoSidedHomeScreenLogo(isPrivateUnlocked = uiState.isPrivateUnlocked)
 
-                            Spacer(modifier = Modifier.width(8.dp))
+                            Spacer(modifier = Modifier.width(10.dp))
 
                             Text(
                                 text = titleText,
                                 style = TextStyle(
                                     fontFamily = MaterialTheme.typography.titleLarge.fontFamily,
                                     brush = titleShineBrush,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    fontSize = 23.sp,
-                                    letterSpacing = 0.5.sp
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 24.sp,
+                                    letterSpacing = 0.6.sp
                                 )
                             )
                         }

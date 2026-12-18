@@ -679,18 +679,18 @@ fun NoteEditorScreen(
                     placeholder = {
                         Text(
                             text = "Note Title",
-                            style = MaterialTheme.typography.headlineMedium.copy(
+                            style = MaterialTheme.typography.headlineLarge.copy(
                                 fontFamily = activeFontFamily,
                                 fontWeight = FontWeight.ExtraBold,
-                                fontSize = 24.sp,
+                                fontSize = 30.sp,
                                 color = textColor.copy(alpha = 0.4f)
                             )
                         )
                     },
-                    textStyle = MaterialTheme.typography.headlineMedium.copy(
+                    textStyle = MaterialTheme.typography.headlineLarge.copy(
                         fontFamily = activeFontFamily,
                         fontWeight = FontWeight.ExtraBold,
-                        fontSize = 24.sp,
+                        fontSize = 30.sp,
                         color = textColor
                     ),
                     modifier = Modifier.fillMaxWidth(),
